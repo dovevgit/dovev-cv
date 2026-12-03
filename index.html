@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דובב גרינברג | מיישם AI ומדריך</title>
+<meta name="description" content="דובב גרינברג – מיישם AI ומדריך. פרויקטים, ניסיון והוראה בתחום הטמעת AI ואוטומציה בארגונים.">
+<meta property="og:title" content="דובב גרינברג | מיישם AI ומדריך">
+<meta property="og:description" content="פרויקטים, ניסיון והוראה בתחום הטמעת AI ואוטומציה בארגונים">
+<meta property="og:image" content="img/dovev.jpg">
+<style>
+@font-face{font-family:Heebo;font-weight:400;font-display:swap;src:url(fonts/heebo-hebrew-400-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:500;font-display:swap;src:url(fonts/heebo-hebrew-500-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:700;font-display:swap;src:url(fonts/heebo-hebrew-700-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:400;font-display:swap;src:url(fonts/heebo-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2022}
+@font-face{font-family:Heebo;font-weight:500;font-display:swap;src:url(fonts/heebo-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2022}
+@font-face{font-family:Heebo;font-weight:700;font-display:swap;src:url(fonts/heebo-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2022}
+:root{--blue:#1f5fa8;--navy:#14243b;--ink:#2b2f36;--muted:#5d6673;--line:#dfe6ef;--soft:#f3f7fc;--accent:#f5a524}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:Heebo,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.65;font-size:17px}
+a{color:var(--blue);text-decoration:none}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-weight:700;color:var(--navy);font-size:19px}
+.links{display:flex;gap:22px}
+.links a{color:var(--ink);font-weight:500;font-size:15.5px}
+.links a:hover{color:var(--blue)}
+
+/* hero */
+.hero{background:linear-gradient(160deg,#0f1e33 0%,#14243b 55%,#1b3a63 100%);color:#fff;padding:72px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:center}
+.hero h1{font-size:50px;line-height:1.1;font-weight:700}
+.hero .role{color:#8cc2ff;font-size:21px;font-weight:500;margin-top:10px}
+.hero p.lead{margin-top:20px;font-size:18px;color:#d7e2f0;max-width:620px}
+.photo{width:300px;height:300px;border-radius:50%;object-fit:cover;border:6px solid rgba(255,255,255,.12);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.stats{display:flex;gap:16px;margin-top:30px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 18px;min-width:150px}
+.stat b{display:block;font-size:28px;color:#fff;line-height:1.2}
+.stat span{font-size:14px;color:#b8c7da}
+.btns{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:16px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--accent);color:#1b1b1b}
+.btn.ghost{border:1.5px solid rgba(255,255,255,.5);color:#fff}
+
+/* sections */
+section{padding:72px 0}
+section.alt{background:var(--soft)}
+.kicker{color:var(--blue);font-weight:700;font-size:15px;letter-spacing:.3px}
+h2{font-size:34px;color:var(--navy);line-height:1.25;margin:4px 0 12px}
+.sub{color:var(--muted);max-width:720px;margin-bottom:36px}
+
+/* featured projects */
+.feat{display:grid;grid-template-columns:260px 1fr;gap:36px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;margin-bottom:26px;box-shadow:0 6px 24px rgba(20,36,59,.05)}
+.feat:nth-child(even){grid-template-columns:1fr 260px}
+.feat:nth-child(even) .shot{order:2}
+.shot{display:block;width:260px;height:460px;border-radius:26px;overflow:hidden;border:8px solid #111;box-shadow:0 14px 30px rgba(0,0,0,.18);background:#111;cursor:zoom-in}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.shot.text{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(160deg,#1f5fa8,#14243b);color:#fff;border-color:#14243b;cursor:default;padding:24px}
+.shot.text b{font-size:64px;line-height:1}
+.shot.text span{font-size:17px;margin-top:6px;opacity:.9}
+.shot.text .bubble{margin-top:28px;background:#fff;color:var(--navy);border-radius:16px;padding:10px 14px;font-size:14.5px;font-weight:500}
+.feat h3{font-size:25px;color:var(--navy);line-height:1.3}
+.feat .tag{display:inline-block;background:#e8f1fb;color:var(--blue);font-weight:700;font-size:13px;border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.feat p{margin-top:10px}
+.feat ul{margin:12px 0 0;padding-right:20px}
+.feat li{margin-bottom:6px}
+.feat li::marker{color:var(--blue)}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stack span{direction:ltr;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:2px 10px;font-size:13.5px;font-weight:500;color:var(--navy)}
+.plinks{margin-top:16px;display:flex;gap:18px;flex-wrap:wrap;font-weight:700;font-size:15.5px}
+.note{margin-top:14px;font-size:14px;color:var(--muted)}
+
+/* grid of more projects */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .thumb{height:230px;overflow:hidden;background:#111;cursor:zoom-in}
+.card .thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card .thumb.icon{display:flex;align-items:center;justify-content:center;font-size:62px;cursor:default;background:linear-gradient(160deg,#e8f1fb,#cfe1f5)}
+.card .body{padding:16px 18px 18px}
+.card h4{color:var(--navy);font-size:18px;line-height:1.35}
+.card p{font-size:15px;color:var(--muted);margin-top:6px}
+.card a.go{display:inline-block;margin-top:10px;font-weight:700;font-size:14.5px}
+
+/* teaching */
+.teach{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chips span{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:500;color:var(--navy)}
+.why{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.why h3{color:var(--navy);font-size:20px;margin-bottom:10px}
+.why li{margin:0 20px 8px 0}
+.why li::marker{color:var(--blue)}
+
+/* timeline */
+.tl{position:relative;padding-right:28px;border-right:3px solid var(--line)}
+.tl .item{position:relative;margin-bottom:28px}
+.tl .item::before{content:"";position:absolute;right:-37px;top:7px;width:15px;height:15px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 2px var(--blue)}
+.tl .when{font-size:14px;color:var(--muted);font-weight:700}
+.tl h4{color:var(--navy);font-size:19px}
+.tl p{font-size:16px;margin-top:2px}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:48px}
+.edu .e{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:12px}
+.edu .e b{color:var(--navy)}
+.edu .e span{display:block;font-size:14.5px;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tools span{direction:ltr;background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 11px;font-size:14px;font-weight:500;color:var(--navy)}
+
+/* contact */
+.contact{background:linear-gradient(160deg,#0f1e33,#1b3a63);color:#fff;text-align:center}
+.contact h2{color:#fff}
+.contact .sub{color:#c9d6e6;margin:0 auto 28px}
+.contact .btns{justify-content:center}
+footer{text-align:center;font-size:13.5px;color:var(--muted);padding:22px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(5,12,22,.88);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:20px}
+.lb.on{display:flex}
+.lb img{max-height:92vh;max-width:92vw;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+
+@media (max-width:900px){
+  .links{display:none}
+  .hero .wrap{grid-template-columns:1fr;text-align:center}
+  .hero .photo{order:-1;margin:0 auto;width:190px;height:190px}
+  .hero h1{font-size:38px}
+  .hero p.lead{margin-inline:auto}
+  .stats,.btns{justify-content:center}
+  .feat,.feat:nth-child(even){grid-template-columns:1fr;padding:22px}
+  .feat:nth-child(even) .shot{order:0}
+  .shot{margin:0 auto;width:230px;height:400px}
+  .grid{grid-template-columns:1fr 1fr}
+  .teach,.two{grid-template-columns:1fr}
+  h2{font-size:28px}
+}
+@media (max-width:520px){.stat span{font-size:13px;line-height:1.4;display:block}.stat{padding:10px 8px}.grid{grid-template-columns:1fr}.stat{min-width:0;flex:1}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="brand">דובב גרינברג</div>
+  <div class="links">
+    <a href="#projects">פרויקטים</a><a href="#teaching">הוראה</a><a href="#experience">ניסיון</a><a href="#contact">יצירת קשר</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <h1>דובב גרינברג</h1>
+    <div class="role">מיישם AI ומדריך | הטמעת AI ואוטומציה בארגונים</div>
+    <p class="lead">בוגר הכשרת מיישם AI בארגונים בג'ון ברייס. 15 שנה ניהלתי מחלקות וידאו במשרדי פרסום, ו-5 שנים הייתי ראש התחום הטכני בסוכנות הדיגיטל IVY. היום אני בונה בעצמי מערכות AI, סוכנים ואוטומציות, ורוצה ללמד אחרים לעשות את אותו הדבר.</p>
+    <div class="stats">
+      <div class="stat"><b class="ltr">10+</b><span>מערכות ואפליקציות AI שבניתי</span></div>
+      <div class="stat"><b>6</b><span>סוכני AI שעובדים כצוות</span></div>
+      <div class="stat"><b>20</b><span>שנה בהפקה, ניהול וטכנולוגיה</span></div>
+    </div>
+    <div class="btns">
+      <a class="btn primary" href="#projects">לפרויקטים</a>
+      <a class="btn ghost" href="cv-dovev-greenberg.pdf" download>להורדת קורות החיים (PDF)</a>
+    </div>
+  </div>
+  <img class="photo" src="img/dovev.jpg" alt="דובב גרינברג">
+</div></header>
+
+<section id="projects"><div class="wrap">
+  <div class="kicker">פרויקטים</div>
+  <h2>מה בניתי</h2>
+  <p class="sub">כל הפרויקטים כאן נבנו על ידי, מהאפיון ועד ההעלאה לאוויר, בעבודה עם Claude. לחיצה על צילום מסך מגדילה אותו.</p>
+
+  <div class="feats">
+    <article class="feat">
+      <a class="shot" data-zoom="img/agents.jpg"><img src="img/agents.jpg" alt="מערכת סוכני AI לבדיקת נוכחות דיגיטלית" loading="lazy"></a>
+      <div>
+        <span class="tag">סוכני AI</span>
+        <h3>"בדיקת נוכחות" – צוות של 6 סוכני AI שמאבחן נוכחות דיגיטלית של עסקים</h3>
+        <p>מנהל צוות, אסטרטג, חוקר שוק, מומחית תוכן ועוד: כל סוכן אחראי על תחום משלו, והם מנהלים יחד "ישיבה" על העסק, בכתב או בקול.</p>
+        <ul>
+          <li>בודקים את האתר, הנגישות, מהירות הטעינה, ההופעה בחיפוש בגוגל ובתקציר ה-AI שלו, ביקורות בגוגל מפות ואינסטגרם.</li>
+          <li>בניתי את הכלים של הסוכנים: סריקה של עד 50 דפים באתר, צילומי מסך, בדיקת נגישות ונתוני רשתות.</li>
+          <li>בסוף הבדיקה המערכת מפיקה דוח אבחון עם תוכנית פעולה ומילון מונחים, ושולחת ללקוח קישור בוואטסאפ.</li>
+        </ul>
+        <div class="stack"><span>Claude API</span><span>Supabase</span><span>Vercel</span><span>SerpApi</span><span>PageSpeed</span><span>Windsor.ai</span></div>
+      </div>
+    </article>
+
+    <article class="feat">
+      <div class="shot text"><b>7</b><span>פרקים בעברית</span><div class="bubble">שאלה? מורה ה-AI כאן לעזור 💬</div></div>
+      <div>
+        <span class="tag">תוכן לימודי</span>
+        <h3>המדריך המעשי למיישם AI – אתר לימוד עם מורה AI</h3>
+        <p>הפכתי את חומר הקורס שלמדתי לאתר לימוד מלא בעברית, שאפשר ללמוד ממנו לבד.</p>
+        <ul>
+          <li>שבעה פרקים שכתבתי וערכתי בעצמי.</li>
+          <li>מורה AI מובנה, בחלון צ'אט באתר, שעונה על שאלות הלומד ומסביר עד שמבינים.</li>
+          <li>אפשר להתקין את האתר כאפליקציה בטלפון.</li>
+        </ul>
+        <div class="stack"><span>Claude API</span><span>Vercel</span><span>GitHub</span></div>
+        <div class="plinks"><a href="https://ai-implementer-course.vercel.app" target="_blank" rel="noopener">לאתר הלימוד ←</a></div>
+      </div>
+    </article>
+
+    <article class="feat">
+      <a class="shot" data-zoom="img/business.jpg"><img src="img/business.jpg" alt="מערכת לניהול העסק" loading="lazy"></a>
+      <div>
+        <span class="tag">מערכת עסקית</span>
+        <h3>מערכת לניהול העסק עם מחולל פוסטים</h3>
+        <p>מערכת שבניתי כדי להחליף את קובצי ה-Excel שבהם ניהלתי את העסק שלי.</p>
+        <ul>
+          <li>הצעות מחיר מתבניות, יומן עבודות, מעקב תשלומים וניהול לקוחות (CRM).</li>
+          <li>הפקת חשבוניות וחשבונות עסקה ישירות דרך ה-API של Invoice4U.</li>
+          <li>עוזר AI שמנסח טיוטות, מחולל פוסטים לרשתות, ותזכורות לטלפון.</li>
+        </ul>
+        <div class="stack"><span>Claude API</span><span>Supabase</span><span>Vercel</span><span>Invoice4U API</span></div>
+        <p class="note">הנתונים הכספיים בצילום טושטשו.</p>
+      </div>
+    </article>
+
+    <article class="feat">
+      <a class="shot" data-zoom="img/home-pilot.jpg"><img src="img/home-pilot.jpg" alt="Home Pilot – אפליקציה לניהול משק הבית" loading="lazy"></a>
+      <div>
+        <span class="tag">אפליקציה</span>
+        <h3>Home Pilot – אפליקציה לניהול משק הבית למשפחות</h3>
+        <p>אפליקציה שמחלקת את מטלות הבית בין בני המשפחה, עם נקודות, לוח שנה משותף ומשחקים.</p>
+        <ul>
+          <li>שיבוץ מטלות לפי מי שפנוי בלוח השנה, התראות לטלפון ונקודות על כל מטלה.</li>
+          <li>משחקים משפחתיים בזמן אמת ובקשות עזרה בין בני המשפחה.</li>
+          <li>פיילוט לכמה משפחות: כל משפחה נרשמת עם קוד משלה, והנתונים של כל בית מופרדים.</li>
+        </ul>
+        <div class="stack"><span>Supabase</span><span>GitHub Pages</span><span>PWA</span></div>
+        <div class="plinks"><a href="https://dovevgit.github.io/home-pilot/" target="_blank" rel="noopener">לאפליקציה ←</a><a href="https://github.com/dovevgit/home-pilot" target="_blank" rel="noopener">לקוד ב-GitHub ←</a></div>
+      </div>
+    </article>
+  </div>
+
+  <h2 style="margin-top:54px;font-size:27px">אתרים ופרויקטים נוספים</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="thumb" data-zoom="img/medovev-com.jpg"><img src="img/medovev-com.jpg" alt="medovev.com" loading="lazy"></div>
+      <div class="body"><h4>סטודיו לאסטרטגיה עסקית</h4><p>אתר העסק שלי בשלוש שפות: עברית, אנגלית ורוסית.</p><a class="go ltr" href="https://medovev.com" target="_blank" rel="noopener">medovev.com</a></div>
+    </div>
+    <div class="card">
+      <div class="thumb" data-zoom="img/medovev-co-il.jpg"><img src="img/medovev-co-il.jpg" alt="medovev.co.il" loading="lazy"></div>
+      <div class="body"><h4>אתר הקריינות שלי</h4><p>תיק עבודות עם לוגואים של מותגים שאפשר ללחוץ עליהם ולשמוע.</p><a class="go ltr" href="https://medovev.co.il" target="_blank" rel="noopener">medovev.co.il</a></div>
+    </div>
+    <div class="card">
+      <div class="thumb" data-zoom="img/grandma.jpg"><img src="img/grandma.jpg" alt="אפליקציית מידע רפואי" loading="lazy"></div>
+      <div class="body"><h4>אפליקציית מידע רפואי לאישה מבוגרת</h4><p>כפתור מצוקה ששולח לבני המשפחה התראה עם המיקום, בעברית וברוסית.</p></div>
+    </div>
+    <div class="card">
+      <div class="thumb" data-zoom="img/speed-dial.jpg"><img src="img/speed-dial.jpg" alt="חייגן מהיר" loading="lazy"></div>
+      <div class="body"><h4>חייגן מהיר</h4><p>כפתורים גדולים שמתקשרים או פותחים WhatsApp, עם ניהול מרחוק.</p></div>
+    </div>
+    <div class="card">
+      <div class="thumb icon">🎬</div>
+      <div class="body"><h4>קורס דיגיטלי להפקת סרטונים</h4><p>קורס שמלמד להפיק סרטונים בעזרת כלי AI.</p></div>
+    </div>
+    <div class="card">
+      <div class="thumb icon">🦷</div>
+      <div class="body"><h4>צ'טבוט למרפאת שיניים</h4><p>צ'טבוט שירות לקוחות לאתר המרפאה, עם מאגר ידע ב-Chatling.ai.</p></div>
+    </div>
+    <div class="card">
+      <div class="thumb icon">🎸</div>
+      <div class="body"><h4>דף נחיתה ללהקה</h4><p>דף נחיתה עם משחק זיכרון מובנה.</p></div>
+    </div>
+    <div class="card">
+      <div class="thumb icon">📚</div>
+      <div class="body"><h4>ועוד בדרך</h4><p>מערכת לניהול לקוחות לעורכת דין, מועדון לקוחות ללהקה ועוד.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="teaching" class="alt"><div class="wrap teach">
+  <div>
+    <div class="kicker">הוראה</div>
+    <h2>מה אני יכול ללמד</h2>
+    <p>מוכן להעביר את כל תוכנית ההכשרה למיישמי AI, עם ניסיון מעשי בכל אחד מתחומיה:</p>
+    <div class="chips">
+      <span>פתרון תהליכים עסקיים בעזרת AI</span><span>סוכני AI</span><span>אוטומציות ב-n8n</span><span>חיבור מערכות דרך API</span><span>בניית אפליקציות עם Supabase ו-Vercel</span><span>יצירת תוכן וידאו עם AI</span>
+    </div>
+  </div>
+  <div class="why">
+    <h3>מה אני מביא לכיתה</h3>
+    <ul>
+      <li>כל נושא בקורס מגובה בפרויקט אמיתי שבניתי ועובד.</li>
+      <li>ניסיון בהדרכת לקוחות על מערכות שבניתי עבורם.</li>
+      <li>20 שנה בהפקת וידאו: אני יודע להפיק שיעור מוקלט ותוכן לימודי.</li>
+      <li>אני מגיע מאותה נקודה כמו הסטודנטים, בלי רקע בתכנות, ויודע להסביר בשפה פשוטה.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap two">
+  <div>
+    <div class="kicker">ניסיון</div>
+    <h2>ניסיון תעסוקתי</h2>
+    <div class="tl">
+      <div class="item"><div class="when ltr">2021–2026</div><h4>ראש התחום הטכני | IVY – סוכנות דיגיטל</h4><p>בניית מערכות ללקוחות הסוכנות והדרכת הלקוחות בתפעולן. ניהול צוות של 3 עובדים ותמיכה בעובדים ובמערכות.</p></div>
+      <div class="item"><div class="when ltr">2008–2021</div><h4>מנהל מחלקת וידאו | TRIANGLE – משרד פרסום</h4><p>ניהול המחלקה במשך 13 שנה: הפקה, ציוד ותהליכי עבודה, מול קריאייטיב וניהול לקוחות.</p></div>
+      <div class="item"><div class="when ltr">2006–2008</div><h4>מנהל מחלקת וידאו | לם מרגלית – משרד פרסום</h4><p>הקמה וניהול של עבודת הווידאו במשרד.</p></div>
+    </div>
+  </div>
+  <div>
+    <div class="kicker">השכלה</div>
+    <h2>השכלה והכשרות</h2>
+    <div class="edu">
+      <div class="e"><b>מיישם AI בארגונים</b> – ג'ון ברייס<span>2026</span></div>
+      <div class="e"><b>שיווק דיגיטלי</b> – HackerU<span>480 שעות אקדמיות, בהצטיינות יתרה · 2022</span></div>
+      <div class="e"><b>אנימציה תלת-ממדית</b> – HackerU<span>830 שעות אקדמיות, בהצטיינות יתרה · 2020</span></div>
+    </div>
+    <h2 style="font-size:24px;margin-top:26px">כלים</h2>
+    <div class="tools"><span>Claude</span><span>Claude API</span><span>ChatGPT</span><span>n8n</span><span>Supabase</span><span>Vercel</span><span>GitHub</span><span>Chatling.ai</span><span>SerpApi</span><span>Windsor.ai</span></div>
+    <p style="margin-top:18px"><b>שפות:</b> עברית – שפת אם, אנגלית – רמה גבוהה מאוד</p>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2>בואו נדבר</h2>
+  <p class="sub">אשמח לספר עוד על הפרויקטים ולהראות אותם בפעולה.</p>
+  <div class="btns">
+    <a class="btn primary" href="https://wa.me/972545008001" target="_blank" rel="noopener">וואטסאפ</a>
+    <a class="btn ghost" href="tel:+972545008001">טלפון: <span class="ltr">054-500-800-1</span></a>
+    <a class="btn ghost" href="mailto:dvoice.info@gmail.com">מייל</a>
+    <a class="btn ghost" href="https://github.com/dovevgit" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn ghost" href="cv-dovev-greenberg.pdf" download>קורות חיים (PDF)</a>
+  </div>
+</div></section>
+
+<footer>דובב גרינברג · האתר נבנה בעזרת Claude</footer>
+
+<div class="lb" id="lb"><img alt=""></div>
+<script>
+const lb=document.getElementById('lb'),lbImg=lb.querySelector('img');
+document.querySelectorAll('[data-zoom]').forEach(el=>el.addEventListener('click',()=>{lbImg.src=el.dataset.zoom;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+</script>
+</body>
+</html>
