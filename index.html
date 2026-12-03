@@ -165,6 +165,18 @@ footer{text-align:center;font-size:13.5px;color:var(--muted);padding:22px}
 .dots button.on{background:var(--blue);width:24px;border-radius:6px}
 @media (max-width:900px){.feat:nth-child(even) .slidewrap{order:0}}
 .shot.vid{cursor:default}.shot.vid video{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.minis{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.mini{display:flex;gap:22px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;transition:transform .25s ease,box-shadow .25s ease}
+.mini:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(20,36,59,.12)}
+.shot.small{flex:none;width:170px;height:330px;border-width:6px;border-radius:22px}
+.mini h4{color:var(--navy);font-size:19px;line-height:1.35}
+.mini p{font-size:15px;color:var(--muted);margin-top:6px}
+.mini .go{display:inline-block;margin-top:10px;font-weight:700;font-size:15px}
+.mtools{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mtools span{direction:ltr;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:1px 9px;font-size:13px;font-weight:500;color:var(--navy)}
+.grid .card .thumb.icon{height:150px}
+@media (max-width:900px){.minis{grid-template-columns:1fr}}
+@media (max-width:520px){.mini{flex-direction:column;text-align:center}.mini .mtools{justify-content:center}.shot.small{margin:0 auto}}
 </style>
 </head>
 <body>
@@ -275,41 +287,34 @@ footer{text-align:center;font-size:13.5px;color:var(--muted);padding:22px}
     </article>
   </div>
 
-  <h2 style="margin-top:54px;font-size:27px">אתרים ופרויקטים נוספים</h2>
-  <div class="grid">
-    <div class="card">
-      <div class="thumb" data-zoom="img/medovev-com.jpg"><img src="img/medovev-com.jpg" alt="medovev.com" loading="lazy"></div>
-      <div class="body"><h4>סטודיו לאסטרטגיה עסקית</h4><p>אתר העסק שלי בשלוש שפות: עברית, אנגלית ורוסית. מאוחסן ב-Vercel.</p><a class="go ltr" href="https://medovev.com" target="_blank" rel="noopener">medovev.com</a></div>
-    </div>
-    <div class="card">
-      <div class="thumb" data-zoom="img/medovev-co-il.jpg"><img src="img/medovev-co-il.jpg" alt="medovev.co.il" loading="lazy"></div>
-      <div class="body"><h4>אתר הקריינות שלי</h4><p>תיק עבודות עם לוגואים של מותגים שאפשר ללחוץ עליהם ולשמוע. טופס יצירת הקשר נשלח למייל דרך Resend.</p><a class="go ltr" href="https://medovev.co.il" target="_blank" rel="noopener">medovev.co.il</a></div>
-    </div>
-    <div class="card">
-      <div class="thumb" data-zoom="img/grandma.jpg"><img src="img/grandma.jpg" alt="אפליקציית מידע רפואי" loading="lazy"></div>
-      <div class="body"><h4>אפליקציית מידע רפואי לאישה מבוגרת</h4><p>כפתור מצוקה ששולח לבני המשפחה התראה עם המיקום, בעברית וברוסית.</p></div>
-    </div>
-    <div class="card">
-      <div class="thumb" data-zoom="img/speed-dial.jpg"><img src="img/speed-dial.jpg" alt="חייגן מהיר" loading="lazy"></div>
-      <div class="body"><h4>חייגן מהיר</h4><p>כפתורים גדולים שמתקשרים או פותחים WhatsApp, עם ניהול מרחוק.</p></div>
-    </div>
-    <div class="card">
+  <h2 style="margin-top:54px;font-size:27px">אתרים ואפליקציות נוספים</h2>
+  <div class="minis"><article class="mini">
+      <div class="shot vid small"><video src="img/medovev-com.mp4" poster="img/medovev-com-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="סרטון מתוך האתר medovev.com"></video></div>
+      <div><h4>סטודיו לאסטרטגיה עסקית</h4><p>אתר העסק שלי בשלוש שפות: עברית, אנגלית ורוסית, עם השירותים, תיק עבודות וכפתור לשיחת ייעוץ.</p><div class="mtools"><span>Vercel</span><span>Claude Code</span></div><a class="go ltr" href="https://medovev.com" target="_blank" rel="noopener">medovev.com ←</a></div>
+    </article><article class="mini">
+      <div class="shot vid small"><video src="img/medovev-co-il.mp4" poster="img/medovev-co-il-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="סרטון מתוך האתר medovev.co.il"></video></div>
+      <div><h4>אתר הקריינות שלי</h4><p>תיק עבודות של קריין מקצועי, עם לוגואים של מותגים שאפשר ללחוץ עליהם ולשמוע את הקריינות. טופס יצירת הקשר נשלח למייל.</p><div class="mtools"><span>Vercel</span><span>Resend</span><span>Claude Code</span></div><a class="go ltr" href="https://medovev.co.il" target="_blank" rel="noopener">medovev.co.il ←</a></div>
+    </article><article class="mini">
+      <a class="shot small" data-zoom="img/grandma.jpg"><img src="img/grandma.jpg" alt="אפליקציית מידע רפואי" loading="lazy"></a>
+      <div><h4>אפליקציית מידע רפואי לאישה מבוגרת</h4><p>כפתורים גדולים לחיוג מהיר, הצגת תעודת זהות ומידע רפואי, וכפתור מצוקה ששולח לבני המשפחה התראה עם המיקום, בעברית וברוסית.</p></div>
+    </article><article class="mini">
+      <a class="shot small" data-zoom="img/speed-dial.jpg"><img src="img/speed-dial.jpg" alt="חייגן מהיר" loading="lazy"></a>
+      <div><h4>חייגן מהיר</h4><p>כפתורים גדולים עם שמות שמתקשרים או פותחים WhatsApp, תחזית מזג אוויר, וסנכרון בין טלפונים כדי לנהל את אנשי הקשר מרחוק.</p><div class="mtools"><span>Vercel</span><span>Claude Code</span></div></div>
+    </article></div>
+  <h2 style="margin-top:40px;font-size:24px">ועוד</h2>
+  <div class="grid"><div class="card">
       <div class="thumb icon">🎬</div>
       <div class="body"><h4>קורס דיגיטלי להפקת סרטונים</h4><p>קורס שמלמד להפיק סרטונים בעזרת כלי AI.</p></div>
-    </div>
-    <div class="card">
+    </div><div class="card">
       <div class="thumb icon">🦷</div>
       <div class="body"><h4>צ'טבוט למרפאת שיניים</h4><p>צ'טבוט שירות לקוחות לאתר המרפאה, עם מאגר ידע ב-Chatling.ai.</p></div>
-    </div>
-    <div class="card">
+    </div><div class="card">
       <div class="thumb icon">🎸</div>
       <div class="body"><h4>דף נחיתה ללהקה</h4><p>דף נחיתה עם משחק זיכרון מובנה.</p></div>
-    </div>
-    <div class="card">
+    </div><div class="card">
       <div class="thumb icon">📚</div>
       <div class="body"><h4>ועוד בדרך</h4><p>מערכת לניהול לקוחות לעורכת דין, מועדון לקוחות ללהקה ועוד.</p></div>
-    </div>
-  </div>
+    </div></div>
 </div></section>
 
 <section id="teaching" class="alt"><div class="wrap teach">
@@ -383,7 +388,7 @@ function countUp(el){const to=+el.dataset.to,dur=1600,t0=performance.now();
   requestAnimationFrame(step)}
 const counters=document.querySelectorAll('.count');
 if(reduce){counters.forEach(c=>c.textContent=c.dataset.to)}else{setTimeout(()=>counters.forEach(countUp),450)}
-const items=document.querySelectorAll('.feat,.card,.why,.tl .item,.edu .e,.chips');
+const items=document.querySelectorAll('.feat,.card,.mini,.why,.tl .item,.edu .e,.chips');
 if(!reduce&&'IntersectionObserver' in window){
   items.forEach(el=>el.classList.add('reveal'));
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
