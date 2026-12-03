@@ -287,6 +287,33 @@ nav a{color:#2B2A28}
 .hero .me{bottom:auto;top:calc(50% - clamp(110px,11vw,150px));left:clamp(40px,8vw,140px);width:clamp(220px,22vw,300px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:8px solid #F3EADC;box-shadow:0 24px 50px rgba(43,42,40,.28),0 0 0 2px #C65D3B;filter:none;transform:translateX(calc(var(--mx,0px) * -1.6));animation:meIn2 .9s .2s cubic-bezier(.2,.9,.3,1) both}
 @keyframes meIn2{from{opacity:0;transform:translateY(30px) scale(.9)}}
 @media (max-width:900px){.hero .scene{height:340px}.hero .me{left:calc(50% - 110px);top:calc(50% - 110px);width:220px;transform:none;animation:none}}
+
+/* warm earthy theme for the whole site */
+:root{--blue:#C65D3B;--navy:#2B2A28;--ink:#2B2A28;--muted:#6A6058;--line:#E7DCCB;--soft:#F7F0E4;--accent:#C65D3B}
+body{background:#FBF7F0}
+.b-presence{--bg:#2B2A28;--acc:#C65D3B;--tint:#F4DDD0}
+.b-course{--bg:#F7F0E4;--acc:#6B7F3A;--tint:#E6E8D5}
+.b-biz{--bg:#E6E8D5;--acc:#56692A;--tint:#EEF0E2}
+.b-home{--bg:#F4DDD0;--acc:#B34E2E;--tint:#F9EAE2}
+.b-minis{--bg:#EADBC8;--acc:#8A5A3C;--tint:#F3EADC}
+.b-more{--bg:#F7F0E4;--acc:#6A6058;--tint:#EFE6D8}
+.b-teach{--bg:#3F4A2B;--acc:#C9D3A3;--tint:#EEF0E2}
+.b-exp{--bg:#FBF7F0}
+.contact.band{--bg:#2B2A28}
+.contact{background:#2B2A28}
+.dark .kicker{color:#E39A7C}.b-teach .kicker{color:#D7DFAF}
+.dark h2{color:#F3EADC}.dark .sub{color:#D9CBB8}
+.b-teach>.wrap>div:first-child p{color:#EEF0E2}
+.b-presence .feat .tag{color:#B34E2E}
+.bt-l span{color:#F3EADC;text-shadow:0 8px 30px rgba(198,93,59,.35)}
+.bt-l::after{background:linear-gradient(270deg,#C65D3B,#E0A458)}
+.b-presence .bnum,.b-teach .bnum{color:#F3EADC;opacity:.07}
+.b-teach .chips span{color:#2B2A28}
+.btn.primary{background:#C65D3B;color:#fff}
+.contact .btn.primary{background:#C65D3B;color:#fff}
+#beep .bp-bubble{border-color:#C65D3B;color:#2B2A28}
+#beep .bp-x{background:#2B2A28}
+.shot.text{background:linear-gradient(160deg,#C65D3B,#7A3622)}
 </style>
 </head>
 <body>
@@ -343,7 +370,7 @@ nav a{color:#2B2A28}
 </div>
 </div></section>
 
-<section class="band b-course"><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#26215C" fill-opacity=".45" d="M0,0H1440V72C1260,100 1080,38 900,56C720,74 540,100 360,82C180,64 90,42 0,58Z"/><path fill="#26215C" d="M0,0H1440V44C1230,82 1020,18 780,40C540,62 300,86 0,34Z"/></svg><span class="bnum" aria-hidden="true">02</span><div class="wrap">
+<section class="band b-course"><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#2B2A28" fill-opacity=".7" d="M0,0H1440V72C1260,100 1080,38 900,56C720,74 540,100 360,82C180,64 90,42 0,58Z"/><path fill="#2B2A28" d="M0,0H1440V44C1230,82 1020,18 780,40C540,62 300,86 0,34Z"/></svg><span class="bnum" aria-hidden="true">02</span><div class="wrap">
 <div class="feats">
 <article class="feat flip">
       <div class="slidewrap"><a class="shot slides" title="לחיצה מגדילה"><img src="img/course-1.jpg" alt="דף הבית של אתר הלמידה" loading="lazy" class="on"><img src="img/course-2.jpg" alt="פרק 1: הבנת העסק" loading="lazy"><img src="img/course-3.jpg" alt="פרק 2: הכלים הטכניים" loading="lazy"><img src="img/course-4.jpg" alt="מפת הלימוד: שבעת הפרקים" loading="lazy"><img src="img/course-5.jpg" alt="פרק 3: אבטחה ורגולציה" loading="lazy"><img src="img/course-6.jpg" alt="מורה ה-AI" loading="lazy"></a><div class="dots"><button aria-label="מסך 1" class="on"></button><button aria-label="מסך 2"></button><button aria-label="מסך 3"></button><button aria-label="מסך 4"></button><button aria-label="מסך 5"></button><button aria-label="מסך 6"></button></div></div>
@@ -364,7 +391,7 @@ nav a{color:#2B2A28}
 </div>
 </div></section>
 
-<section class="band b-biz"><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#FAEEDA" fill-opacity=".45" d="M0,0H1440V72C1260,100 1080,38 900,56C720,74 540,100 360,82C180,64 90,42 0,58Z"/><path fill="#FAEEDA" d="M0,0H1440V44C1230,82 1020,18 780,40C540,62 300,86 0,34Z"/></svg><span class="bnum" aria-hidden="true">03</span><div class="wrap">
+<section class="band b-biz"><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#F7F0E4" fill-opacity=".7" d="M0,0H1440V72C1260,100 1080,38 900,56C720,74 540,100 360,82C180,64 90,42 0,58Z"/><path fill="#F7F0E4" d="M0,0H1440V44C1230,82 1020,18 780,40C540,62 300,86 0,34Z"/></svg><span class="bnum" aria-hidden="true">03</span><div class="wrap">
 <div class="feats">
 <article class="feat">
       <div class="slidewrap"><a class="shot slides" title="לחיצה מגדילה"><img src="img/biz-1.jpg" alt="דשבורד" loading="lazy" class="on"><img src="img/biz-2.jpg" alt="יומן עבודות" loading="lazy"><img src="img/biz-3.jpg" alt="תפריט המערכת" loading="lazy"><img src="img/biz-4.jpg" alt="מחולל הפוסטים" loading="lazy"><img src="img/biz-5.jpg" alt="דוחות וביצועים" loading="lazy"></a><div class="dots"><button aria-label="מסך 1" class="on"></button><button aria-label="מסך 2"></button><button aria-label="מסך 3"></button><button aria-label="מסך 4"></button><button aria-label="מסך 5"></button></div></div>
@@ -388,7 +415,7 @@ nav a{color:#2B2A28}
 </div>
 </div></section>
 
-<section class="band b-home"><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#E1F5EE" fill-opacity=".45" d="M0,0H1440V72C1260,100 1080,38 900,56C720,74 540,100 360,82C180,64 90,42 0,58Z"/><path fill="#E1F5EE" d="M0,0H1440V44C1230,82 1020,18 780,40C540,62 300,86 0,34Z"/></svg><span class="bnum" aria-hidden="true">04</span><div class="wrap">
+<section class="band b-home"><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#E6E8D5" fill-opacity=".7" d="M0,0H1440V72C1260,100 1080,38 900,56C720,74 540,100 360,82C180,64 90,42 0,58Z"/><path fill="#E6E8D5" d="M0,0H1440V44C1230,82 1020,18 780,40C540,62 300,86 0,34Z"/></svg><span class="bnum" aria-hidden="true">04</span><div class="wrap">
 <div class="feats">
 <article class="feat flip">
       <div class="shot vid"><video src="img/home-pilot.mp4" poster="img/home-pilot-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="סרטון מתוך אפליקציית הבית שלנו"></video></div>
@@ -412,7 +439,7 @@ nav a{color:#2B2A28}
 </div>
 </div></section>
 
-<section class="band b-minis"><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#FAECE7" fill-opacity=".45" d="M0,0H1440V72C1260,100 1080,38 900,56C720,74 540,100 360,82C180,64 90,42 0,58Z"/><path fill="#FAECE7" d="M0,0H1440V44C1230,82 1020,18 780,40C540,62 300,86 0,34Z"/></svg><div class="wrap">
+<section class="band b-minis"><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#F4DDD0" fill-opacity=".7" d="M0,0H1440V72C1260,100 1080,38 900,56C720,74 540,100 360,82C180,64 90,42 0,58Z"/><path fill="#F4DDD0" d="M0,0H1440V44C1230,82 1020,18 780,40C540,62 300,86 0,34Z"/></svg><div class="wrap">
 <div class="kicker">עוד פרויקטים</div>
 <h2>אתרים ואפליקציות נוספים</h2>
   <div class="minis"><article class="mini">
@@ -430,7 +457,7 @@ nav a{color:#2B2A28}
     </article></div>
 </div></section>
 
-<section class="band b-more"><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#EEEDFE" fill-opacity=".45" d="M0,0H1440V72C1260,100 1080,38 900,56C720,74 540,100 360,82C180,64 90,42 0,58Z"/><path fill="#EEEDFE" d="M0,0H1440V44C1230,82 1020,18 780,40C540,62 300,86 0,34Z"/></svg><div class="wrap">
+<section class="band b-more"><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#EADBC8" fill-opacity=".7" d="M0,0H1440V72C1260,100 1080,38 900,56C720,74 540,100 360,82C180,64 90,42 0,58Z"/><path fill="#EADBC8" d="M0,0H1440V44C1230,82 1020,18 780,40C540,62 300,86 0,34Z"/></svg><div class="wrap">
 <div class="kicker">ועוד</div>
 <h2>פרויקטים נוספים</h2>
   <div class="grid"><div class="card">
@@ -448,7 +475,7 @@ nav a{color:#2B2A28}
     </div></div>
 </div></section>
 
-<section id="teaching" class="band b-teach dark"><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#F1EFE8" fill-opacity=".45" d="M0,0H1440V72C1260,100 1080,38 900,56C720,74 540,100 360,82C180,64 90,42 0,58Z"/><path fill="#F1EFE8" d="M0,0H1440V44C1230,82 1020,18 780,40C540,62 300,86 0,34Z"/></svg><div class="wrap teach">
+<section id="teaching" class="band b-teach dark"><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#F7F0E4" fill-opacity=".7" d="M0,0H1440V72C1260,100 1080,38 900,56C720,74 540,100 360,82C180,64 90,42 0,58Z"/><path fill="#F7F0E4" d="M0,0H1440V44C1230,82 1020,18 780,40C540,62 300,86 0,34Z"/></svg><div class="wrap teach">
   <div>
     <div class="kicker">הוראה</div>
     <h2>מה אני יכול ללמד</h2>
@@ -468,7 +495,7 @@ nav a{color:#2B2A28}
   </div>
 </div></section>
 
-<section id="experience" class="band b-exp"><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#0C447C" fill-opacity=".45" d="M0,0H1440V72C1260,100 1080,38 900,56C720,74 540,100 360,82C180,64 90,42 0,58Z"/><path fill="#0C447C" d="M0,0H1440V44C1230,82 1020,18 780,40C540,62 300,86 0,34Z"/></svg><div class="wrap two">
+<section id="experience" class="band b-exp"><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#3F4A2B" fill-opacity=".7" d="M0,0H1440V72C1260,100 1080,38 900,56C720,74 540,100 360,82C180,64 90,42 0,58Z"/><path fill="#3F4A2B" d="M0,0H1440V44C1230,82 1020,18 780,40C540,62 300,86 0,34Z"/></svg><div class="wrap two">
   <div>
     <div class="kicker">ניסיון</div>
     <h2>ניסיון תעסוקתי</h2>
@@ -492,7 +519,7 @@ nav a{color:#2B2A28}
   </div>
 </div></section>
 
-<section id="contact" class="band contact"><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffffff" fill-opacity=".45" d="M0,0H1440V72C1260,100 1080,38 900,56C720,74 540,100 360,82C180,64 90,42 0,58Z"/><path fill="#ffffff" d="M0,0H1440V44C1230,82 1020,18 780,40C540,62 300,86 0,34Z"/></svg><div class="wrap">
+<section id="contact" class="band contact"><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#FBF7F0" fill-opacity=".7" d="M0,0H1440V72C1260,100 1080,38 900,56C720,74 540,100 360,82C180,64 90,42 0,58Z"/><path fill="#FBF7F0" d="M0,0H1440V44C1230,82 1020,18 780,40C540,62 300,86 0,34Z"/></svg><div class="wrap">
   <h2>בואו נדבר</h2>
   <p class="sub">אשמח לספר עוד על הפרויקטים ולהראות אותם בפעולה.</p>
   <div class="btns">
