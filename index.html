@@ -212,6 +212,17 @@ footer{text-align:center;font-size:13.5px;color:var(--muted);padding:22px}
 .mtools span{background:var(--tint);border-color:color-mix(in srgb,var(--acc) 22%,#fff)}
 .b-teach .chips span{border-color:transparent}
 @media (max-width:900px){.band{padding:104px 0 64px}.wave{height:56px}.bnum{font-size:80px;top:46px}}
+
+/* big animated projects title */
+.bigtitle{font-size:clamp(64px,11vw,150px);line-height:1;font-weight:800;margin:6px 0 22px;letter-spacing:-1px}
+.bt-l{display:inline-block;position:relative;padding-bottom:14px}
+.bt-l span{display:inline-block;color:#fff;text-shadow:0 6px 30px rgba(127,119,221,.55);opacity:0;transform:translateY(-70px) rotate(-14deg) scale(1.4);filter:blur(10px)}
+.bt-l::after{content:"";position:absolute;right:0;bottom:0;height:8px;width:100%;border-radius:8px;background:linear-gradient(270deg,#7F77DD,#f5a524);transform:scaleX(0);transform-origin:right}
+.bigtitle.play .bt-l span{animation:letterIn .8s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:calc(var(--i) * 90ms)}
+.bigtitle.play .bt-l::after{animation:lineIn .9s ease forwards .85s}
+@keyframes letterIn{60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+@keyframes lineIn{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.bt-l span{opacity:1;transform:none;filter:none}.bt-l::after{transform:none}}
 </style>
 </head>
 <body>
@@ -242,8 +253,8 @@ footer{text-align:center;font-size:13.5px;color:var(--muted);padding:22px}
 </div></header>
 
 <section id="projects" class="band b-presence dark"><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#14243b" fill-opacity=".45" d="M0,0H1440V72C1260,100 1080,38 900,56C720,74 540,100 360,82C180,64 90,42 0,58Z"/><path fill="#14243b" d="M0,0H1440V44C1230,82 1020,18 780,40C540,62 300,86 0,34Z"/></svg><span class="bnum" aria-hidden="true">01</span><div class="wrap">
-<div class="kicker">פרויקטים</div>
-  <h2>מה בניתי</h2>
+<div class="kicker">מה בניתי</div>
+  <h2 class="bigtitle" aria-label="פרויקטים"><span class="bt-l" aria-hidden="true"><span style="--i:0">פ</span><span style="--i:1">ר</span><span style="--i:2">ו</span><span style="--i:3">י</span><span style="--i:4">ק</span><span style="--i:5">ט</span><span style="--i:6">י</span><span style="--i:7">ם</span></span></h2>
   <p class="sub">כל הפרויקטים כאן נבנו על ידי, מהאפיון ועד ההעלאה לאוויר, בעבודה עם כלי AI רבים ומגוונים. לחיצה על צילום מסך מגדילה אותו.</p>
 
 <div class="feats">
@@ -449,6 +460,9 @@ if(!reduce&&'IntersectionObserver' in window){
   items.forEach(el=>io.observe(el));
 }
 
+
+const bt=document.querySelector('.bigtitle');
+if(bt){if(reduce||!('IntersectionObserver' in window)){bt.classList.add('play')}else{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){bt.classList.add('play');o.disconnect()}}),{threshold:.4});o.observe(bt)}}
 document.querySelectorAll('.slidewrap').forEach(w=>{
   const imgs=[...w.querySelectorAll('.slides img')],dots=[...w.querySelectorAll('.dots button')];let i=0,timer;
   const go=n=>{imgs[i].classList.remove('on');dots[i].classList.remove('on');i=(n+imgs.length)%imgs.length;imgs[i].classList.add('on');dots[i].classList.add('on')};
