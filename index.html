@@ -58,7 +58,7 @@ h2{font-size:34px;color:var(--navy);line-height:1.25;margin:4px 0 12px}
 /* featured projects */
 .feat{display:grid;grid-template-columns:260px 1fr;gap:36px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;margin-bottom:26px;box-shadow:0 6px 24px rgba(20,36,59,.05)}
 .feat:nth-child(even){grid-template-columns:1fr 260px}
-.feat:nth-child(even) .shot{order:2}
+.feat:nth-child(even)>.shot,.feat:nth-child(even)>.slidewrap{order:2}
 .shot{display:block;width:260px;height:460px;border-radius:26px;overflow:hidden;border:8px solid #111;box-shadow:0 14px 30px rgba(0,0,0,.18);background:#111;cursor:zoom-in}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
 .shot.text{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(160deg,#1f5fa8,#14243b);color:#fff;border-color:#14243b;cursor:default;padding:24px}
@@ -130,7 +130,7 @@ footer{text-align:center;font-size:13.5px;color:var(--muted);padding:22px}
   .hero p.lead{margin-inline:auto}
   .stats,.btns{justify-content:center}
   .feat,.feat:nth-child(even){grid-template-columns:1fr;padding:22px}
-  .feat:nth-child(even) .shot{order:0}
+  .feat:nth-child(even)>.shot{order:0}
   .shot{margin:0 auto;width:230px;height:400px}
   .grid{grid-template-columns:1fr 1fr}
   .teach,.two{grid-template-columns:1fr}
@@ -156,6 +156,14 @@ footer{text-align:center;font-size:13.5px;color:var(--muted);padding:22px}
 .toolbox li span{color:var(--ink)}
 @media (max-width:900px){.toolbox ul{grid-template-columns:1fr}}
 .rbtn{display:inline-block;background:var(--blue);color:#fff!important;padding:10px 20px;border-radius:999px;font-weight:700;transition:transform .15s}.rbtn:hover{transform:translateY(-2px)}
+.slidewrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.slides{position:relative}
+.slides img{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+.slides img.on{opacity:1}
+.dots{display:flex;gap:8px;direction:rtl}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:#c9d6e6;cursor:pointer;padding:0}
+.dots button.on{background:var(--blue);width:24px;border-radius:6px}
+@media (max-width:900px){.feat:nth-child(even) .slidewrap{order:0}}
 </style>
 </head>
 <body>
@@ -209,14 +217,15 @@ footer{text-align:center;font-size:13.5px;color:var(--muted);padding:22px}
     </article>
 
     <article class="feat">
-      <div class="shot text"><b>7</b><span>פרקים בעברית</span><div class="bubble">שאלה? מורה ה-AI כאן לעזור 💬</div></div>
+      <div class="slidewrap"><a class="shot slides" title="לחיצה מגדילה"><img src="img/course-1.jpg" alt="דף הבית של אתר הלמידה" loading="lazy" class="on"><img src="img/course-2.jpg" alt="פרק 1: הבנת העסק" loading="lazy"><img src="img/course-3.jpg" alt="פרק 2: הכלים הטכניים" loading="lazy"><img src="img/course-4.jpg" alt="מפת הלימוד: שבעת הפרקים" loading="lazy"><img src="img/course-5.jpg" alt="פרק 3: אבטחה ורגולציה" loading="lazy"><img src="img/course-6.jpg" alt="מורה ה-AI" loading="lazy"></a><div class="dots"><button aria-label="מסך 1" class="on"></button><button aria-label="מסך 2"></button><button aria-label="מסך 3"></button><button aria-label="מסך 4"></button><button aria-label="מסך 5"></button><button aria-label="מסך 6"></button></div></div>
       <div>
         <span class="tag">תוכן לימודי</span>
         <h3>המדריך המעשי למיישם AI – אתר לימוד עם מורה AI</h3>
         <p>הפכתי את חומר הקורס שלמדתי לאתר לימוד מלא בעברית, שאפשר ללמוד ממנו לבד.</p>
         <ul>
-          <li>שבעה פרקים שכתבתי וערכתי בעצמי.</li>
-          <li>מורה AI מובנה, בחלון צ'אט באתר, שעונה על שאלות הלומד ומסביר עד שמבינים.</li>
+          <li>שבעה פרקים שכתבתי וערכתי בעצמי: הבנת העסק, הכלים הטכניים, אבטחה ורגולציה, אמינות ובקרה, עלויות ומודלים, הצד האנושי והצד העסקי, ועוד מילון מונחים.</li>
+          <li>בכל פרק: מטרות למידה, שאלות חידון, תרגילים על עסק אמיתי ומד התקדמות.</li>
+          <li>מורה AI מובנה, בחלון צ'אט באתר, שעונה על שאלות הלומד ומסביר עד שמבינים, עם כפתורים מוכנים: "הסבר אחרת", "תן דוגמה", "סכם" ו"בחן אותי".</li>
           <li>אפשר להתקין את האתר כאפליקציה בטלפון.</li>
         </ul>
         <div class="toolbox"><div class="tb-h">הכלים במערכת (4)</div><ul><li><b class="ltr">Claude API</b><span>מורה ה-AI שעונה על שאלות הלומד</span></li><li><b class="ltr">Vercel</b><span>אחסון האתר, וקוד גישה שמגן על המורה</span></li><li><b class="ltr">GitHub</b><span>ניהול הקוד והגרסאות</span></li><li><b class="ltr">Claude Code</b><span>בניית האתר</span></li></ul></div>
@@ -372,6 +381,15 @@ if(!reduce&&'IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
   items.forEach(el=>io.observe(el));
 }
+
+document.querySelectorAll('.slidewrap').forEach(w=>{
+  const imgs=[...w.querySelectorAll('.slides img')],dots=[...w.querySelectorAll('.dots button')];let i=0,timer;
+  const go=n=>{imgs[i].classList.remove('on');dots[i].classList.remove('on');i=(n+imgs.length)%imgs.length;imgs[i].classList.add('on');dots[i].classList.add('on')};
+  const start=()=>{clearInterval(timer);if(!reduce)timer=setInterval(()=>go(i+1),3000)};
+  dots.forEach((d,n)=>d.addEventListener('click',()=>{go(n);start()}));
+  w.querySelector('.slides').addEventListener('click',()=>{lbImg.src=imgs[i].src;lb.classList.add('on')});
+  start();
+});
 </script>
 </body>
 </html>
