@@ -155,6 +155,7 @@ footer{text-align:center;font-size:13.5px;color:var(--muted);padding:22px}
 .toolbox li b{flex:none;color:var(--blue);font-size:13.5px}
 .toolbox li span{color:var(--ink)}
 @media (max-width:900px){.toolbox ul{grid-template-columns:1fr}}
+.rbtn{display:inline-block;background:var(--blue);color:#fff!important;padding:10px 20px;border-radius:999px;font-weight:700;transition:transform .15s}.rbtn:hover{transform:translateY(-2px)}
 </style>
 </head>
 <body>
@@ -197,11 +198,13 @@ footer{text-align:center;font-size:13.5px;color:var(--muted);padding:22px}
         <h3>"בדיקת נוכחות" – צוות של 6 סוכני AI שמאבחן נוכחות דיגיטלית של עסקים</h3>
         <p>מנהל צוות, אסטרטג, חוקר שוק, מומחית תוכן ועוד: כל סוכן אחראי על תחום משלו, והם מנהלים יחד "ישיבה" על העסק, בכתב או בקול.</p>
         <ul>
+          <li>כל סוכן מחובר למודל Claude שמתאים לתפקיד שלו: למשל רונן האסטרטג עובד עם Opus, ואבי מנהל הצוות עם Sonnet. כך כל משימה מקבלת את המודל המתאים, והשימוש בטוקנים נשאר חסכוני.</li>
           <li>בודקים את האתר, הנגישות, מהירות הטעינה, ההופעה בחיפוש בגוגל ובתקציר ה-AI שלו, ביקורות בגוגל מפות ואינסטגרם.</li>
           <li>בניתי את הכלים של הסוכנים: סריקה של עד 50 דפים באתר, צילומי מסך, בדיקת נגישות ונתוני רשתות.</li>
           <li>בסוף הבדיקה המערכת מפיקה דוח אבחון עם תוכנית פעולה ומילון מונחים, ושולחת ללקוח קישור בוואטסאפ.</li>
         </ul>
-        <div class="toolbox"><div class="tb-h">הכלים במערכת (11)</div><ul><li><b class="ltr">Claude API</b><span>המוח של ששת הסוכנים, ומפיק את דוח האבחון</span></li><li><b class="ltr">Higgsfield + GPT</b><span>יצירת הדמויות של הסוכנים</span></li><li><b class="ltr">ElevenLabs</b><span>הקולות של הסוכנים בישיבה</span></li><li><b class="ltr">SerpApi</b><span>חיפוש בגוגל, תקציר ה-AI של גוגל וביקורות בגוגל מפות</span></li><li><b class="ltr">PageSpeed</b><span>מהירות הטעינה של האתר וצילומי מסך</span></li><li><b class="ltr">Search Console</b><span>נתוני החיפוש של האתרים, דרך חשבון שירות של גוגל</span></li><li><b class="ltr">Windsor.ai</b><span>נתוני האינסטגרם</span></li><li><b class="ltr">Supabase</b><span>מסד נתונים, טופס האפיון והתראות לטלפון</span></li><li><b class="ltr">Vercel</b><span>אחסון השרת והאתר</span></li><li><b class="ltr">GitHub</b><span>ניהול הקוד והגרסאות</span></li><li><b class="ltr">Claude Code</b><span>בניית המערכת</span></li></ul></div>
+        <div class="toolbox"><div class="tb-h">הכלים במערכת (11)</div><ul><li><b class="ltr">Claude API</b><span>המוח של הסוכנים: לכל סוכן מודל משלו (Opus או Sonnet) לפי הצורך, לחיסכון בטוקנים</span></li><li><b class="ltr">Higgsfield + GPT</b><span>יצירת הדמויות של הסוכנים</span></li><li><b class="ltr">ElevenLabs</b><span>הקולות של הסוכנים בישיבה</span></li><li><b class="ltr">SerpApi</b><span>חיפוש בגוגל, תקציר ה-AI של גוגל וביקורות בגוגל מפות</span></li><li><b class="ltr">PageSpeed</b><span>מהירות הטעינה של האתר וצילומי מסך</span></li><li><b class="ltr">Search Console</b><span>נתוני החיפוש של האתרים, דרך חשבון שירות של גוגל</span></li><li><b class="ltr">Windsor.ai</b><span>נתוני האינסטגרם</span></li><li><b class="ltr">Supabase</b><span>מסד נתונים, טופס האפיון והתראות לטלפון</span></li><li><b class="ltr">Vercel</b><span>אחסון השרת והאתר</span></li><li><b class="ltr">GitHub</b><span>ניהול הקוד והגרסאות</span></li><li><b class="ltr">Claude Code</b><span>בניית המערכת</span></li></ul></div>
+        <div class="plinks"><a class="rbtn" href="https://my-ad-team.vercel.app/r/7378eb436a611279950aa8bfb0a39136?v=mx66779m" target="_blank" rel="noopener">📄 לצפייה בדוח בדיקה לדוגמה</a></div>
       </div>
     </article>
 
@@ -229,11 +232,11 @@ footer{text-align:center;font-size:13.5px;color:var(--muted);padding:22px}
         <p>מערכת שבניתי כדי להחליף את קובצי ה-Excel שבהם ניהלתי את העסק שלי.</p>
         <ul>
           <li>הצעות מחיר מתבניות, יומן עבודות, מעקב תשלומים וניהול לקוחות (CRM).</li>
-          <li>הלקוח מאשר וחותם על הצעת המחיר דיגיטלית, ואני מקבל על כך התראה במייל.</li>
+          <li>שליחת קישור ללקוח לטופס שעליו הוא חותם דיגיטלית, והתראה במייל כשהוא חותם.</li>
           <li>הפקת חשבוניות וחשבונות עסקה ישירות דרך ה-API של Invoice4U.</li>
           <li>עוזר AI שמנסח טיוטות, מחולל פוסטים לרשתות, ותזכורות לטלפון.</li>
         </ul>
-        <div class="toolbox"><div class="tb-h">הכלים במערכת (8)</div><ul><li><b class="ltr">Claude API</b><span>עוזר ה-AI שמנסח טיוטות, וכתיבת הפוסטים</span></li><li><b class="ltr">Invoice4U API</b><span>הפקת חשבוניות וחשבונות עסקה</span></li><li><b class="ltr">Meta API</b><span>פרסום פוסטים לדף העסקי בפייסבוק ולאינסטגרם</span></li><li><b class="ltr">Resend</b><span>מייל התראה כשלקוח חותם על הצעת מחיר</span></li><li><b class="ltr">Supabase</b><span>מסד הנתונים וההתחברות</span></li><li><b class="ltr">Vercel</b><span>אחסון, שמירת תמונות (Blob) ופעולה יומית אוטומטית</span></li><li><b class="ltr">GitHub</b><span>ניהול הקוד והגרסאות</span></li><li><b class="ltr">Claude Code</b><span>בניית המערכת</span></li></ul></div>
+        <div class="toolbox"><div class="tb-h">הכלים במערכת (8)</div><ul><li><b class="ltr">Claude API</b><span>עוזר ה-AI שמנסח טיוטות, וכתיבת הפוסטים</span></li><li><b class="ltr">Invoice4U API</b><span>הפקת חשבוניות וחשבונות עסקה</span></li><li><b class="ltr">Meta API</b><span>פרסום פוסטים לדף העסקי בפייסבוק ולאינסטגרם</span></li><li><b class="ltr">Resend</b><span>מייל התראה כשלקוח חותם על טופס</span></li><li><b class="ltr">Supabase</b><span>מסד הנתונים וההתחברות</span></li><li><b class="ltr">Vercel</b><span>אחסון, שמירת תמונות (Blob) ופעולה יומית אוטומטית</span></li><li><b class="ltr">GitHub</b><span>ניהול הקוד והגרסאות</span></li><li><b class="ltr">Claude Code</b><span>בניית המערכת</span></li></ul></div>
         <p class="note">הנתונים הכספיים בצילום טושטשו.</p>
       </div>
     </article>
