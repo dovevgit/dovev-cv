@@ -158,7 +158,7 @@ footer{text-align:center;font-size:13.5px;color:var(--muted);padding:22px}
 .rbtn{display:inline-block;background:var(--blue);color:#fff!important;padding:10px 20px;border-radius:999px;font-weight:700;transition:transform .15s}.rbtn:hover{transform:translateY(-2px)}
 .slidewrap{display:flex;flex-direction:column;align-items:center;gap:12px}
 .slides{position:relative}
-.slides img{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+.slides img{position:absolute;inset:0;object-position:top right;opacity:0;transition:opacity .8s ease}
 .slides img.on{opacity:1}
 .dots{display:flex;gap:8px;direction:rtl}
 .dots button{width:10px;height:10px;border-radius:50%;border:0;background:#c9d6e6;cursor:pointer;padding:0}
@@ -234,7 +234,7 @@ footer{text-align:center;font-size:13.5px;color:var(--muted);padding:22px}
     </article>
 
     <article class="feat">
-      <a class="shot" data-zoom="img/business.jpg"><img src="img/business.jpg" alt="מערכת לניהול העסק" loading="lazy"></a>
+      <div class="slidewrap"><a class="shot slides" title="לחיצה מגדילה"><img src="img/biz-1.jpg" alt="דשבורד" loading="lazy" class="on"><img src="img/biz-2.jpg" alt="יומן עבודות" loading="lazy"><img src="img/biz-3.jpg" alt="תפריט המערכת" loading="lazy"><img src="img/biz-4.jpg" alt="מחולל הפוסטים" loading="lazy"><img src="img/biz-5.jpg" alt="דוחות וביצועים" loading="lazy"></a><div class="dots"><button aria-label="מסך 1" class="on"></button><button aria-label="מסך 2"></button><button aria-label="מסך 3"></button><button aria-label="מסך 4"></button><button aria-label="מסך 5"></button></div></div>
       <div>
         <span class="tag">מערכת עסקית</span>
         <h3>מערכת לניהול העסק עם מחולל פוסטים</h3>
@@ -243,10 +243,12 @@ footer{text-align:center;font-size:13.5px;color:var(--muted);padding:22px}
           <li>הצעות מחיר מתבניות, יומן עבודות, מעקב תשלומים וניהול לקוחות (CRM).</li>
           <li>שליחת קישור ללקוח לטופס שעליו הוא חותם דיגיטלית, והתראה במייל כשהוא חותם.</li>
           <li>הפקת חשבוניות וחשבונות עסקה ישירות דרך ה-API של Invoice4U.</li>
-          <li>עוזר AI שמנסח טיוטות, מחולל פוסטים לרשתות, ותזכורות לטלפון.</li>
+          <li>דשבורד עם תמונת מצב: לקוחות שחייבים כסף, עבודות ששולמו וממתינות לביצוע, לידים, הצעות פתוחות ומשימות.</li>
+          <li>"הסוכן": עוזר AI מובנה שמנסח טיוטות, ותזכורות לטלפון.</li>
+          <li>מחולל פוסטים לרשתות, ודוחות ביצועים שמחברים יחד נתוני גולשים באתרים, רשתות חברתיות וחיפוש בגוגל.</li>
         </ul>
         <div class="toolbox"><div class="tb-h">הכלים במערכת (8)</div><ul><li><b class="ltr">Claude API</b><span>עוזר ה-AI שמנסח טיוטות, וכתיבת הפוסטים</span></li><li><b class="ltr">Invoice4U API</b><span>הפקת חשבוניות וחשבונות עסקה</span></li><li><b class="ltr">Meta API</b><span>פרסום פוסטים לדף העסקי בפייסבוק ולאינסטגרם</span></li><li><b class="ltr">Resend</b><span>מייל התראה כשלקוח חותם על טופס</span></li><li><b class="ltr">Supabase</b><span>מסד הנתונים וההתחברות</span></li><li><b class="ltr">Vercel</b><span>אחסון, שמירת תמונות (Blob) ופעולה יומית אוטומטית</span></li><li><b class="ltr">GitHub</b><span>ניהול הקוד והגרסאות</span></li><li><b class="ltr">Claude Code</b><span>בניית המערכת</span></li></ul></div>
-        <p class="note">הנתונים הכספיים בצילום טושטשו.</p>
+        <p class="note">הנתונים הכספיים בצילומים טושטשו.</p>
       </div>
     </article>
 
