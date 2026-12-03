@@ -148,6 +148,13 @@ footer{text-align:center;font-size:13.5px;color:var(--muted);padding:22px}
 .feat,.card{transition:transform .25s ease,box-shadow .25s ease}
 .feat:hover,.card:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(20,36,59,.12)}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero *{animation:none!important}.feat,.card{transition:none}}
+.toolbox{margin-top:16px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.tb-h{font-weight:700;color:var(--navy);font-size:14.5px;margin-bottom:6px}
+.toolbox ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;padding:0;margin:0}
+.toolbox li{display:flex;gap:8px;align-items:baseline;font-size:14px;line-height:1.45;margin:0}
+.toolbox li b{flex:none;color:var(--blue);font-size:13.5px}
+.toolbox li span{color:var(--ink)}
+@media (max-width:900px){.toolbox ul{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -194,7 +201,7 @@ footer{text-align:center;font-size:13.5px;color:var(--muted);padding:22px}
           <li>בניתי את הכלים של הסוכנים: סריקה של עד 50 דפים באתר, צילומי מסך, בדיקת נגישות ונתוני רשתות.</li>
           <li>בסוף הבדיקה המערכת מפיקה דוח אבחון עם תוכנית פעולה ומילון מונחים, ושולחת ללקוח קישור בוואטסאפ.</li>
         </ul>
-        <div class="stack"><span>Claude API</span><span>Supabase</span><span>Vercel</span><span>SerpApi</span><span>PageSpeed</span><span>Windsor.ai</span></div>
+        <div class="toolbox"><div class="tb-h">הכלים במערכת (11)</div><ul><li><b class="ltr">Claude API</b><span>המוח של ששת הסוכנים, ומפיק את דוח האבחון</span></li><li><b class="ltr">Higgsfield + GPT</b><span>יצירת הדמויות של הסוכנים</span></li><li><b class="ltr">ElevenLabs</b><span>הקולות של הסוכנים בישיבה</span></li><li><b class="ltr">SerpApi</b><span>חיפוש בגוגל, תקציר ה-AI של גוגל וביקורות בגוגל מפות</span></li><li><b class="ltr">PageSpeed</b><span>מהירות הטעינה של האתר וצילומי מסך</span></li><li><b class="ltr">Search Console</b><span>נתוני החיפוש של האתרים, דרך חשבון שירות של גוגל</span></li><li><b class="ltr">Windsor.ai</b><span>נתוני האינסטגרם</span></li><li><b class="ltr">Supabase</b><span>מסד נתונים, טופס האפיון והתראות לטלפון</span></li><li><b class="ltr">Vercel</b><span>אחסון השרת והאתר</span></li><li><b class="ltr">GitHub</b><span>ניהול הקוד והגרסאות</span></li><li><b class="ltr">Claude Code</b><span>בניית המערכת</span></li></ul></div>
       </div>
     </article>
 
@@ -209,7 +216,7 @@ footer{text-align:center;font-size:13.5px;color:var(--muted);padding:22px}
           <li>מורה AI מובנה, בחלון צ'אט באתר, שעונה על שאלות הלומד ומסביר עד שמבינים.</li>
           <li>אפשר להתקין את האתר כאפליקציה בטלפון.</li>
         </ul>
-        <div class="stack"><span>Claude API</span><span>Vercel</span><span>GitHub</span></div>
+        <div class="toolbox"><div class="tb-h">הכלים במערכת (4)</div><ul><li><b class="ltr">Claude API</b><span>מורה ה-AI שעונה על שאלות הלומד</span></li><li><b class="ltr">Vercel</b><span>אחסון האתר, וקוד גישה שמגן על המורה</span></li><li><b class="ltr">GitHub</b><span>ניהול הקוד והגרסאות</span></li><li><b class="ltr">Claude Code</b><span>בניית האתר</span></li></ul></div>
         <div class="plinks"><a href="https://ai-implementer-course.vercel.app" target="_blank" rel="noopener">לאתר הלימוד ←</a></div>
       </div>
     </article>
@@ -225,7 +232,7 @@ footer{text-align:center;font-size:13.5px;color:var(--muted);padding:22px}
           <li>הפקת חשבוניות וחשבונות עסקה ישירות דרך ה-API של Invoice4U.</li>
           <li>עוזר AI שמנסח טיוטות, מחולל פוסטים לרשתות, ותזכורות לטלפון.</li>
         </ul>
-        <div class="stack"><span>Claude API</span><span>Supabase</span><span>Vercel</span><span>Invoice4U API</span></div>
+        <div class="toolbox"><div class="tb-h">הכלים במערכת (8)</div><ul><li><b class="ltr">Claude API</b><span>עוזר ה-AI שמנסח טיוטות, וכתיבת הפוסטים</span></li><li><b class="ltr">Invoice4U API</b><span>הפקת חשבוניות וחשבונות עסקה</span></li><li><b class="ltr">Meta API</b><span>פרסום פוסטים לדף העסקי בפייסבוק ולאינסטגרם</span></li><li><b class="ltr">Resend</b><span>שליחת מיילים והתראות</span></li><li><b class="ltr">Supabase</b><span>מסד הנתונים וההתחברות</span></li><li><b class="ltr">Vercel</b><span>אחסון, שמירת תמונות (Blob) ופעולה יומית אוטומטית</span></li><li><b class="ltr">GitHub</b><span>ניהול הקוד והגרסאות</span></li><li><b class="ltr">Claude Code</b><span>בניית המערכת</span></li></ul></div>
         <p class="note">הנתונים הכספיים בצילום טושטשו.</p>
       </div>
     </article>
@@ -241,7 +248,7 @@ footer{text-align:center;font-size:13.5px;color:var(--muted);padding:22px}
           <li>משחקים משפחתיים בזמן אמת ובקשות עזרה בין בני המשפחה.</li>
           <li>פיילוט לכמה משפחות: כל משפחה נרשמת עם קוד משלה, והנתונים של כל בית מופרדים.</li>
         </ul>
-        <div class="stack"><span>Supabase</span><span>GitHub Pages</span><span>PWA</span></div>
+        <div class="toolbox"><div class="tb-h">הכלים במערכת (4)</div><ul><li><b class="ltr">Supabase</b><span>מסד הנתונים וההתחברות</span></li><li><b class="ltr">GitHub Pages</b><span>אחסון האפליקציה</span></li><li><b class="ltr">Web Push</b><span>התראות לטלפון באנדרואיד ובאייפון</span></li><li><b class="ltr">Claude Code</b><span>בניית האפליקציה</span></li></ul></div>
         <div class="plinks"><a href="https://dovevgit.github.io/home-pilot/" target="_blank" rel="noopener">לאפליקציה ←</a><a href="https://github.com/dovevgit/home-pilot" target="_blank" rel="noopener">לקוד ב-GitHub ←</a></div>
       </div>
     </article>
@@ -251,11 +258,11 @@ footer{text-align:center;font-size:13.5px;color:var(--muted);padding:22px}
   <div class="grid">
     <div class="card">
       <div class="thumb" data-zoom="img/medovev-com.jpg"><img src="img/medovev-com.jpg" alt="medovev.com" loading="lazy"></div>
-      <div class="body"><h4>סטודיו לאסטרטגיה עסקית</h4><p>אתר העסק שלי בשלוש שפות: עברית, אנגלית ורוסית.</p><a class="go ltr" href="https://medovev.com" target="_blank" rel="noopener">medovev.com</a></div>
+      <div class="body"><h4>סטודיו לאסטרטגיה עסקית</h4><p>אתר העסק שלי בשלוש שפות: עברית, אנגלית ורוסית. מאוחסן ב-Vercel.</p><a class="go ltr" href="https://medovev.com" target="_blank" rel="noopener">medovev.com</a></div>
     </div>
     <div class="card">
       <div class="thumb" data-zoom="img/medovev-co-il.jpg"><img src="img/medovev-co-il.jpg" alt="medovev.co.il" loading="lazy"></div>
-      <div class="body"><h4>אתר הקריינות שלי</h4><p>תיק עבודות עם לוגואים של מותגים שאפשר ללחוץ עליהם ולשמוע.</p><a class="go ltr" href="https://medovev.co.il" target="_blank" rel="noopener">medovev.co.il</a></div>
+      <div class="body"><h4>אתר הקריינות שלי</h4><p>תיק עבודות עם לוגואים של מותגים שאפשר ללחוץ עליהם ולשמוע. טופס יצירת הקשר נשלח למייל דרך Resend.</p><a class="go ltr" href="https://medovev.co.il" target="_blank" rel="noopener">medovev.co.il</a></div>
     </div>
     <div class="card">
       <div class="thumb" data-zoom="img/grandma.jpg"><img src="img/grandma.jpg" alt="אפליקציית מידע רפואי" loading="lazy"></div>
