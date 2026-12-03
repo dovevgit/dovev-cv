@@ -243,6 +243,46 @@ footer{text-align:center;font-size:13.5px;color:var(--muted);padding:22px}
 #beep.gone{display:none}
 @media (max-width:700px){#beep{width:84px;left:8px;bottom:8px}#beep .bp-body{width:84px;height:84px}#beep .bp-bubble{bottom:88px;font-size:13.5px;min-width:150px}}
 @media (prefers-reduced-motion:reduce){#beep .bp-float{animation:none}}
+
+/* hero: sand & terracotta scene */
+nav{background:rgba(243,234,220,.93);border-bottom:1px solid rgba(43,42,40,.08)}
+.brand{color:#2B2A28}
+nav a{color:#2B2A28}
+.hero{position:relative;overflow:hidden;background:#F1E2CF;color:#2B2A28;padding:0;min-height:min(760px,calc(100vh - 64px));display:flex;align-items:center}
+.hero .scene{position:absolute;inset:0;pointer-events:none}
+.hero .scene-bg{position:absolute;inset:-20px;background:url(img/hero-bg.webp) 20% center/cover no-repeat;transform:translate3d(var(--mx,0),var(--my,0),0);transition:transform .6s ease-out}
+.hero .me{position:absolute;bottom:0;left:clamp(120px,15vw,240px);height:78%;width:auto;filter:drop-shadow(0 18px 30px rgba(43,42,40,.25));transform:translate3d(calc(var(--mx,0) * -1.6),0,0);transition:transform .6s ease-out;animation:meIn 1s .2s cubic-bezier(.2,.9,.3,1) both}
+@keyframes meIn{from{opacity:0;transform:translateY(40px)}}
+.hero .wrap{position:relative;z-index:2;display:block;width:100%;padding-top:64px;padding-bottom:84px}
+.hero .htext{margin-right:0;margin-left:auto;max-width:520px}
+.hero h1{font-size:clamp(54px,6.4vw,92px);line-height:.95;font-weight:800;letter-spacing:-1.5px;color:#2B2A28}
+.hero h1 span{display:block}
+.hero h1 span+span{color:#C65D3B}
+.hero .role{color:#2B2A28;font-size:19px;font-weight:700;margin-top:18px;padding-right:14px;border-right:4px solid #C65D3B}
+.hero p.lead{margin-top:16px;font-size:17px;line-height:1.7;color:#4E4740;max-width:500px}
+.hero .stats{gap:0;margin-top:26px;flex-wrap:nowrap}
+.hero .stat{background:none;border:0;border-radius:0;padding:0 18px;min-width:0;flex:1;border-left:1px solid rgba(43,42,40,.18)}
+.hero .stat:first-child{padding-right:0}
+.hero .stat:last-child{border-left:0;padding-left:0}
+.hero .stat b{color:#C65D3B;font-size:40px;font-weight:800;line-height:1.1}
+.hero .stat>span{color:#5E554C;font-size:13.5px;line-height:1.4;display:block}
+.hero .btn.primary{background:#C65D3B;color:#fff}
+.hero .btn.primary:hover{background:#A94B2D}
+.hero .btn.ghost{border:1.5px solid #2B2A28;color:#2B2A28}
+@media (max-width:900px){
+ .hero{display:block;min-height:0;text-align:right}
+ .hero .scene{position:relative;inset:auto;height:420px;order:2}
+ .hero .scene-bg{inset:0;background-position:0 40%;transform:none}
+ .hero .me{left:auto;right:4%;height:92%;transform:none}
+ .hero .wrap{padding-top:36px;padding-bottom:10px;text-align:right}
+ .hero .htext{max-width:none}
+ .hero .stats,.hero .btns{justify-content:flex-start}
+ .hero p.lead{margin-inline:0}
+ .hero{display:flex;flex-direction:column;align-items:stretch}
+ .hero .scene{width:100%}
+ .hero .scene::before{content:"";position:absolute;top:0;left:0;right:0;height:50px;background:linear-gradient(#F1E2CF,rgba(241,226,207,0));z-index:1}
+}
+@media (max-width:520px){.hero .stat{padding:0 10px}.hero .stat b{font-size:32px}.hero .scene{height:340px}}
 </style>
 </head>
 <body>
@@ -254,9 +294,11 @@ footer{text-align:center;font-size:13.5px;color:var(--muted);padding:22px}
   </div>
 </div></nav>
 
-<header class="hero"><div class="wrap">
-  <div>
-    <h1>דובב גרינברג</h1>
+<header class="hero">
+  <div class="scene" aria-hidden="true"><div class="scene-bg"></div><img class="me" src="img/dovev-cut.webp" alt="" width="706" height="1000"></div>
+  <div class="wrap">
+  <div class="htext">
+    <h1><span>דובב</span> <span>גרינברג</span></h1>
     <div class="role">מיישם AI ומדריך | הטמעת AI ואוטומציה בארגונים</div>
     <p class="lead">בוגר הכשרת מיישם AI בארגונים בג'ון ברייס. 15 שנה ניהלתי מחלקות וידאו במשרדי פרסום, ו-5 שנים הייתי ראש התחום הטכני בסוכנות הדיגיטל IVY. היום אני בונה בעצמי מערכות AI, סוכנים ואוטומציות, ורוצה ללמד אחרים לעשות את אותו הדבר.</p>
     <div class="stats">
@@ -269,10 +311,10 @@ footer{text-align:center;font-size:13.5px;color:var(--muted);padding:22px}
       <a class="btn ghost" href="cv-dovev-greenberg.pdf" download>להורדת קורות החיים (PDF)</a>
     </div>
   </div>
-  <img class="photo" src="img/dovev.jpg" alt="דובב גרינברג">
-</div></header>
+  </div>
+</header>
 
-<section id="projects" class="band b-presence dark"><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#14243b" fill-opacity=".45" d="M0,0H1440V72C1260,100 1080,38 900,56C720,74 540,100 360,82C180,64 90,42 0,58Z"/><path fill="#14243b" d="M0,0H1440V44C1230,82 1020,18 780,40C540,62 300,86 0,34Z"/></svg><span class="bnum" aria-hidden="true">01</span><div class="wrap">
+<section id="projects" class="band b-presence dark"><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#E2B78F" d="M0,0H1440V72C1260,100 1080,38 900,56C720,74 540,100 360,82C180,64 90,42 0,58Z"/><path fill="#EDC9A5" d="M0,0H1440V44C1230,82 1020,18 780,40C540,62 300,86 0,34Z"/></svg><span class="bnum" aria-hidden="true">01</span><div class="wrap">
 <div class="kicker">מה בניתי</div>
   <h2 class="bigtitle" aria-label="פרויקטים"><span class="bt-l" aria-hidden="true"><span style="--i:0">פ</span><span style="--i:1">ר</span><span style="--i:2">ו</span><span style="--i:3">י</span><span style="--i:4">ק</span><span style="--i:5">ט</span><span style="--i:6">י</span><span style="--i:7">ם</span></span></h2>
   <p class="sub">כל הפרויקטים כאן נבנו על ידי, מהאפיון ועד ההעלאה לאוויר, בעבודה עם כלי AI רבים ומגוונים. לחיצה על צילום מסך מגדילה אותו.</p>
@@ -523,6 +565,10 @@ B.querySelector('.bp-x').addEventListener('click',e=>{e.stopPropagation();B.clas
 setInterval(()=>{if(pose==='idle'&&!document.hidden){img.src='img/beep/blink.webp';setTimeout(()=>{if(pose==='idle')img.src='img/beep/idle.webp'},150)}},3600);
 seen.add(0);setTimeout(()=>say(S[0][2],5000),1400);update();
 })();
+
+(()=>{const h=document.querySelector('.hero');if(!h||matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(hover: none)').matches)return;
+h.addEventListener('mousemove',e=>{const r=h.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;h.style.setProperty('--mx',(x*-14).toFixed(1)+'px');h.style.setProperty('--my',(y*-10).toFixed(1)+'px')});
+h.addEventListener('mouseleave',()=>{h.style.setProperty('--mx','0px');h.style.setProperty('--my','0px')})})();
 document.querySelectorAll('.slidewrap').forEach(w=>{
   const imgs=[...w.querySelectorAll('.slides img')],dots=[...w.querySelectorAll('.dots button')];let i=0,timer;
   const go=n=>{imgs[i].classList.remove('on');dots[i].classList.remove('on');i=(n+imgs.length)%imgs.length;imgs[i].classList.add('on');dots[i].classList.add('on')};
