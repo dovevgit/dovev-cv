@@ -223,6 +223,27 @@ footer{text-align:center;font-size:13.5px;color:var(--muted);padding:22px}
 @keyframes letterIn{60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
 @keyframes lineIn{to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.bt-l span{opacity:1;transform:none;filter:none}.bt-l::after{transform:none}}
+
+/* Beep mascot */
+#beep{position:fixed;left:16px;bottom:14px;width:124px;z-index:40;direction:rtl;user-select:none;-webkit-tap-highlight-color:transparent}
+#beep .bp-body{width:124px;height:124px;cursor:pointer;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+#beep .bp-float{animation:bpFloat 3.2s ease-in-out infinite}
+#beep img{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 14px rgba(10,20,40,.28));transition:transform .3s ease,opacity .2s}
+#beep img.swap{transform:scale(.82);opacity:.4}
+#beep.down .bp-body{transform:translateY(22px) rotate(-22deg)}
+#beep.up .bp-body{transform:translateY(-14px) rotate(12deg)}
+#beep.land .bp-body{animation:bpLand .55s ease}
+#beep.jump .bp-body{animation:bpJump .8s cubic-bezier(.3,1.4,.5,1)}
+@keyframes bpFloat{50%{transform:translateY(-8px)}}
+@keyframes bpLand{0%{transform:translateY(10px) scale(1.08,.88)}55%{transform:translateY(-6px) scale(.96,1.05)}100%{transform:none}}
+@keyframes bpJump{0%{transform:scale(1.12,.86)}30%{transform:translateY(-70px) scale(.9,1.12) rotate(-8deg)}55%{transform:translateY(-80px) rotate(350deg)}80%{transform:translateY(6px) scale(1.08,.9) rotate(360deg)}100%{transform:rotate(360deg)}}
+#beep .bp-bubble{position:absolute;bottom:128px;left:6px;min-width:170px;max-width:230px;background:#fff;color:#14243b;border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:14.5px;font-weight:500;line-height:1.45;box-shadow:0 10px 30px rgba(10,20,40,.22);opacity:0;transform:translateY(8px) scale(.9);transform-origin:bottom left;transition:opacity .25s,transform .3s cubic-bezier(.3,1.5,.5,1);pointer-events:none;border:2px solid #7F77DD}
+#beep .bp-bubble.on{opacity:1;transform:none}
+#beep .bp-x{position:absolute;top:-4px;right:-2px;width:24px;height:24px;border-radius:50%;border:0;background:#14243b;color:#fff;font-size:15px;line-height:24px;cursor:pointer;opacity:0;transition:opacity .2s}
+#beep:hover .bp-x,#beep:focus-within .bp-x{opacity:.85}
+#beep.gone{display:none}
+@media (max-width:700px){#beep{width:84px;left:8px;bottom:8px}#beep .bp-body{width:84px;height:84px}#beep .bp-bubble{bottom:88px;font-size:13.5px;min-width:150px}#beep .bp-x{opacity:.7}}
+@media (prefers-reduced-motion:reduce){#beep .bp-float,#beep.land .bp-body,#beep.jump .bp-body{animation:none}#beep.down .bp-body,#beep.up .bp-body{transform:none}}
 </style>
 </head>
 <body>
@@ -441,6 +462,12 @@ footer{text-align:center;font-size:13.5px;color:var(--muted);padding:22px}
 <footer>דובב גרינברג</footer>
 
 <div class="lb" id="lb"><img alt=""></div>
+<div id="beep" aria-live="polite">
+  <div class="bp-bubble" role="status"></div>
+  <div class="bp-float"><div class="bp-body" role="button" tabindex="0" aria-label="ביפ, הרובוט של האתר. לחצו כדי שיגיד משהו"><img src="img/beep/wave.webp" alt="" width="124" height="124"></div></div>
+  <button class="bp-x" type="button" aria-label="הסתרת הרובוט">×</button>
+</div>
+
 <script>
 const lb=document.getElementById('lb'),lbImg=lb.querySelector('img');
 document.querySelectorAll('[data-zoom]').forEach(el=>el.addEventListener('click',()=>{lbImg.src=el.dataset.zoom;lb.classList.add('on')}));
@@ -463,6 +490,42 @@ if(!reduce&&'IntersectionObserver' in window){
 
 const bt=document.querySelector('.bigtitle');
 if(bt){if(reduce||!('IntersectionObserver' in window)){bt.classList.add('play')}else{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){bt.classList.add('play');o.disconnect()}}),{threshold:.4});o.observe(bt)}}
+
+(()=>{const B=document.getElementById('beep');if(!B)return;
+try{if(localStorage.getItem('beepGone')){B.classList.add('gone');return}}catch(e){}
+const img=B.querySelector('img'),bub=B.querySelector('.bp-bubble'),body=B.querySelector('.bp-body');
+const P=['idle','blink','wave','agents','course','business'];P.forEach(n=>{const i=new Image();i.src='img/beep/'+n+'.webp'});
+const S=[
+ ['.hero','wave','היי, אני ביפ! גללו איתי למטה, אני אראה לכם מה דובב בנה.'],
+ ['.b-presence','agents','כאן 6 סוכני AI עובדים כצוות. אני רק בודק שהם לא נחים.'],
+ ['.b-course','course','פה לומדים את הצד העסקי של מיישם AI. מעניין!'],
+ ['.b-biz','business','לקוחות, חשבוניות ופוסטים, הכול במקום אחד.'],
+ ['.b-home','idle','באפליקציה הזאת יש כלב, חתול וג׳ירפה. הם חברים שלי.'],
+ ['.b-minis','idle','עוד אתרים ואפליקציות, כולם נבנו עם AI.'],
+ ['.b-more','idle','ויש עוד פרויקטים בדרך...'],
+ ['#teaching','wave','ומה שדובב בונה, הוא יודע גם ללמד.'],
+ ['#experience','idle','20 שנה של הפקה, ניהול וטכנולוגיה.'],
+ ['#contact','wave','רוצים לדבר עם דובב? הכפתורים כאן.']];
+const extra=['גם אותי יצרו עם AI!','בי־בופ!','אני מרחף על מדחף קטן, בלי רגליים.','שומע הכול דרך האוזניות. גם קריינות.'];
+let cur=0,pose='wave',seen=new Set(),bt,ei=0;
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function setPose(n){if(n===pose)return;pose=n;img.classList.add('swap');setTimeout(()=>{img.src='img/beep/'+n+'.webp';img.classList.remove('swap')},170)}
+function say(t,ms){bub.textContent=t;bub.classList.add('on');clearTimeout(bt);bt=setTimeout(()=>bub.classList.remove('on'),ms||4200)}
+const els=S.map(x=>document.querySelector(x[0]));
+function which(){if(innerHeight+scrollY>=document.documentElement.scrollHeight-60)return S.length-1;const mid=innerHeight*.45;let k=0;els.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<mid)k=i});return k}
+function update(){const k=which();if(k!==cur){cur=k;setPose(S[k][1]);if(!seen.has(k)){seen.add(k);setTimeout(()=>say(S[k][2]),350)}}}
+let ly=scrollY,st;
+addEventListener('scroll',()=>{const y=scrollY,dy=y-ly;ly=y;
+ if(!red&&Math.abs(dy)>2){B.classList.remove('land');B.classList.toggle('down',dy>0);B.classList.toggle('up',dy<0)}
+ clearTimeout(st);st=setTimeout(()=>{if(B.classList.contains('down')||B.classList.contains('up')){B.classList.remove('down','up');if(!red){void B.offsetWidth;B.classList.add('land')}}update()},160);
+},{passive:true});
+function poke(){B.classList.remove('jump');void B.offsetWidth;if(!red)B.classList.add('jump');
+ say(ei%2?extra[(ei>>1)%extra.length]:S[cur][2]);ei++}
+body.addEventListener('click',poke);body.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();poke()}});
+B.querySelector('.bp-x').addEventListener('click',()=>{B.classList.add('gone');try{localStorage.setItem('beepGone','1')}catch(e){}});
+setInterval(()=>{if(pose==='idle'&&!document.hidden){img.src='img/beep/blink.webp';setTimeout(()=>{if(pose==='idle')img.src='img/beep/idle.webp'},150)}},3600);
+seen.add(0);setTimeout(()=>say(S[0][2],5000),1400);update();
+})();
 document.querySelectorAll('.slidewrap').forEach(w=>{
   const imgs=[...w.querySelectorAll('.slides img')],dots=[...w.querySelectorAll('.dots button')];let i=0,timer;
   const go=n=>{imgs[i].classList.remove('on');dots[i].classList.remove('on');i=(n+imgs.length)%imgs.length;imgs[i].classList.add('on');dots[i].classList.add('on')};
