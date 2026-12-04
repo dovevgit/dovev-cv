@@ -341,6 +341,13 @@ body{background:#FBF7F0}
 .vm-x{position:absolute;top:-6px;left:0;width:38px;height:38px;border-radius:50%;border:0;background:#C65D3B;color:#fff;font-size:22px;cursor:pointer}
 @media (max-width:900px){.vcourse{grid-template-columns:1fr;padding:20px}.grid.g3{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.vc-lessons{grid-template-columns:1fr}.grid.g3{grid-template-columns:1fr}}
+
+/* Beep flies to the section in view */
+#beep{left:0;top:0;bottom:auto;transition:transform 1s cubic-bezier(.5,.05,.2,1);will-change:transform}
+#beep .bp-bubble{bottom:auto;top:auto;bottom:calc(100% - 4px)}
+#beep.below .bp-bubble{bottom:auto;top:calc(100% + 2px);border-radius:4px 16px 16px 16px;transform-origin:top left}
+@media (max-width:700px){#beep{left:0;bottom:auto}#beep .bp-bubble{bottom:calc(100% - 4px)}#beep.below .bp-bubble{bottom:auto;top:calc(100% + 2px)}}
+@media (prefers-reduced-motion:reduce){#beep{transition:transform .3s ease}}
 </style>
 </head>
 <body>
@@ -612,37 +619,49 @@ if(bt){if(reduce||!('IntersectionObserver' in window)){bt.classList.add('play')}
 
 (()=>{const B=document.getElementById('beep');if(!B)return;
 const img=B.querySelector('img'),bub=B.querySelector('.bp-bubble'),btx=B.querySelector('.bp-t'),body=B.querySelector('.bp-body');
-const P=['idle','blink','wave','agents','course','business'];P.forEach(n=>{const i=new Image();i.src='img/beep/'+n+'.webp'});
+['idle','blink','wave','agents','course','business'].forEach(n=>{const i=new Image();i.src='img/beep/'+n+'.webp'});
 const S=[
- ['.hero','wave','היי, אני ביפ! גללו איתי למטה, אני אראה לכם מה דובב בנה.'],
- ['.b-presence','agents','כאן 6 סוכני AI עובדים כצוות. אני רק בודק שהם לא נחים.'],
- ['.b-course','course','פה לומדים את הצד העסקי של מיישם AI. מעניין!'],
- ['.b-biz','business','לקוחות, חשבוניות ופוסטים, הכול במקום אחד.'],
- ['.b-home','idle','באפליקציה הזאת יש כלב, חתול וג׳ירפה. הם חברים שלי.'],
- ['.b-minis','idle','עוד אתרים ואפליקציות, כולם נבנו עם AI.'],
- ['.b-more','idle','ויש עוד פרויקטים בדרך...'],
- ['#teaching','wave','ומה שדובב בונה, הוא יודע גם ללמד.'],
- ['#experience','idle','20 שנה של הפקה, ניהול וטכנולוגיה.'],
- ['#contact','wave','רוצים לדבר עם דובב? הכפתורים כאן.']];
-const extra=['גם אותי יצרו עם AI!','בי־בופ!','אני מרחף על מדחף קטן, בלי רגליים.','שומע הכול דרך האוזניות. גם קריינות.'];
-let cur=0,pose='wave',seen=new Set(),bt,ei=0;
-const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ ['.hero','h1','wave','היי, אני ביפ! אני אלווה אתכם בגלילה ואסביר מה יש בכל פרק.'],
+ ['.b-presence','h3','agents','כאן "בדיקת נוכחות": 6 סוכני AI שבודקים יחד את הנוכחות הדיגיטלית של עסק ומפיקים דוח.'],
+ ['.b-course','h3','course','זה "המדריך המעשי": אתר לימוד שדובב כתב על הצד העסקי של עבודת מיישם AI.'],
+ ['.b-biz','h3','business','מערכת לניהול העסק: לקוחות, חשבוניות, חתימה דיגיטלית ומחולל פוסטים.'],
+ ['.b-home','h3','idle','"הבית שלנו": אפליקציה משפחתית למשימות בית, עם שף ומורה לאנגלית מבוססי AI.'],
+ ['.b-minis','h2','idle','כאן אתרים ואפליקציות נוספים שדובב בנה, כל אחד עם הכלים ששימשו אותו.'],
+ ['.b-more','h2','idle','כאן הקורס להפקת סרטונים, עם שני שיעורים לצפייה, ועוד פרויקטים.'],
+ ['#teaching','h2','wave','כאן דובב מפרט מה הוא יכול ללמד ומה הוא מביא לכיתה.'],
+ ['#experience','h2','idle','ניסיון תעסוקתי, השכלה וכל הכלים שדובב עובד איתם.'],
+ ['#contact','h2','wave','רוצים לדבר עם דובב? כל הדרכים ליצור קשר נמצאות כאן.']]
+ .map(([sel,h,pose,txt])=>{const sec=document.querySelector(sel);return sec&&{sec,anc:sec.querySelector(h)||sec,wrap:sec.querySelector('.wrap')||sec,pose,txt}}).filter(Boolean);
+const extra=['גם אותי יצרו עם AI!','בי־בופ!','אני מרחף על מדחף קטן, בלי רגליים.'];
+let cur=-1,pose='wave',bt,st,ei=0,x=0,y=0,ty=0,raf=0;
 function setPose(n){if(n===pose)return;pose=n;img.classList.add('swap');setTimeout(()=>{img.src='img/beep/'+n+'.webp';img.classList.remove('swap')},170)}
-function say(t,ms){btx.textContent=t;bub.classList.add('on');clearTimeout(bt);bt=setTimeout(()=>bub.classList.remove('on'),ms||4200)}
-const els=S.map(x=>document.querySelector(x[0]));
-function which(){if(innerHeight+scrollY>=document.documentElement.scrollHeight-60)return S.length-1;const mid=innerHeight*.45;let k=0;els.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<mid)k=i});return k}
-function update(){const k=which();if(k!==cur){cur=k;setPose(S[k][1]);if(!seen.has(k)){seen.add(k);setTimeout(()=>say(S[k][2]),350)}}}
-let ly=scrollY,st;
-addEventListener('scroll',()=>{const y=scrollY,dy=y-ly;ly=y;
- if(Math.abs(dy)>2){B.classList.remove('land');B.classList.toggle('down',dy>0);B.classList.toggle('up',dy<0)}
- clearTimeout(st);st=setTimeout(()=>{if(B.classList.contains('down')||B.classList.contains('up')){B.classList.remove('down','up');void B.offsetWidth;B.classList.add('land')}update()},160);
-},{passive:true});
+function hide(){clearTimeout(bt);bub.classList.remove('on')}
+function say(t,ms){btx.textContent=t;bub.classList.add('on');clearTimeout(bt);bt=setTimeout(hide,ms||5200)}
+function active(){const L=innerHeight*.4;if(innerHeight+scrollY>=document.documentElement.scrollHeight-40)return S.length-1;
+ for(let k=S.length-1;k>=0;k--){const r=S[k].sec.getBoundingClientRect();if(r.top<=L)return k}return 0}
+function place(){raf=0;if(B.classList.contains('gone'))return;
+ const k=active(),s=S[k],bw=B.offsetWidth,bh=body.offsetHeight,ih=innerHeight;
+ const r=s.sec.getBoundingClientRect(),a=s.anc.getBoundingClientRect(),w=s.wrap.getBoundingClientRect();
+ let nx=w.left-bw-6;if(nx<6)nx=6;
+ let ny=a.top+a.height/2-bh/2;
+ const lo=Math.max(r.top+30,76,ih*.26),hi=Math.min(r.bottom-bh-24,ih-bh-8);
+ ny=Math.max(lo,Math.min(ny,hi));if(lo>hi)ny=hi;
+ const dy=ny-ty;ty=ny;
+ if(Math.abs(dy)>40){B.classList.remove('land');B.classList.toggle('down',dy>0);B.classList.toggle('up',dy<0)}
+ B.style.transform=`translate(${Math.round(nx)}px,${Math.round(ny)}px)`;
+ B.classList.toggle('below',ny<200);
+ if(k!==cur){cur=k;hide();setPose(s.pose)}
+ clearTimeout(st);st=setTimeout(()=>{B.classList.remove('down','up');void B.offsetWidth;B.classList.add('land');
+   if(active()===k&&cur===k&&!bub.classList.contains('on')&&!s.said){s.said=1;say(s.txt)}},900);
+}
+function req(){if(!raf)raf=requestAnimationFrame(place)}
+addEventListener('scroll',()=>{if(cur>=0&&active()!==cur)hide();req()},{passive:true});addEventListener('resize',req);
 function poke(){B.classList.remove('jump');void B.offsetWidth;B.classList.add('jump');
- say(ei%2?extra[(ei>>1)%extra.length]:S[cur][2]);ei++}
+ const k=active();say(ei%2?extra[(ei>>1)%extra.length]:S[k].txt);ei++}
 body.addEventListener('click',poke);body.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();poke()}});
 B.querySelector('.bp-x').addEventListener('click',e=>{e.stopPropagation();B.classList.add('gone')});
 setInterval(()=>{if(pose==='idle'&&!document.hidden){img.src='img/beep/blink.webp';setTimeout(()=>{if(pose==='idle')img.src='img/beep/idle.webp'},150)}},3600);
-seen.add(0);setTimeout(()=>say(S[0][2],5000),1400);update();
+B.style.transition='none';place();void B.offsetWidth;B.style.transition='';
 })();
 
 (()=>{const h=document.querySelector('.hero');if(!h||matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(hover: none)').matches)return;
