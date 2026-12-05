@@ -365,6 +365,17 @@ body{background:#FBF7F0}
 @media (max-width:900px){
  .hero .me{width:130px;left:auto;right:16px;top:auto;bottom:18px;border-width:5px}
 }
+
+.sample{display:grid;grid-template-columns:1fr 1.35fr;gap:32px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:28px;margin-bottom:46px}
+.sample h2{color:#fff;margin:6px 0 10px}
+.sample p{color:#EEF0E2}
+.sample ul{margin:12px 0 0;padding-right:20px;color:#EEF0E2}
+.sample li{margin-bottom:6px}
+.sample li::marker{color:#D7DFAF}
+.lesson.big .play{width:74px;height:74px}
+.lesson.big .play::after{border-width:14px 0 14px 23px}
+.b-teach .lesson .lt{color:#F3EADC}
+@media (max-width:900px){.sample{grid-template-columns:1fr;padding:20px}}
 </style>
 </head>
 <body>
@@ -540,7 +551,23 @@ body{background:#FBF7F0}
     </div></div>
 </div></section>
 
-<section id="teaching" class="band b-teach dark"><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#F7F0E4" fill-opacity=".7" d="M0,0H1440V72C1260,100 1080,38 900,56C720,74 540,100 360,82C180,64 90,42 0,58Z"/><path fill="#F7F0E4" d="M0,0H1440V44C1230,82 1020,18 780,40C540,62 300,86 0,34Z"/></svg><div class="wrap teach">
+<section id="teaching" class="band b-teach dark"><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#F7F0E4" fill-opacity=".7" d="M0,0H1440V72C1260,100 1080,38 900,56C720,74 540,100 360,82C180,64 90,42 0,58Z"/><path fill="#F7F0E4" d="M0,0H1440V44C1230,82 1020,18 780,40C540,62 300,86 0,34Z"/></svg><div class="wrap"><div class="sample">
+  <div class="sm-text">
+    <div class="kicker">שיעור לדוגמה</div>
+    <h2>מה זה Webhook?</h2>
+    <p>שיעור מצולם קצר שהכנתי, שמסביר מושג טכני בשפה פשוטה, דרך דוגמה מאפליקציה שבניתי:</p>
+    <ul>
+      <li>פעמון במקום לבדוק כל הזמן</li>
+      <li>ההבדל בין API לבין Webhook</li>
+      <li>צעד אחרי צעד: מהלחיצה באפליקציה ועד המייל, דרך n8n</li>
+    </ul>
+  </div>
+  <button class="lesson big" type="button" data-video="img/course/webhook-lesson.mp4" data-title="שיעור לדוגמה: מה זה Webhook?">
+    <span class="lp"><img src="img/course/webhook-lesson.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur ltr">4:09</span></span>
+    <span class="lt">צפייה בשיעור, עם כתוביות בעברית</span>
+  </button>
+</div></div>
+<div class="wrap teach">
   <div>
     <div class="kicker">הוראה</div>
     <h2>מה אני יכול ללמד</h2>
@@ -643,7 +670,7 @@ const S=[
  ['.b-home','h3','idle','"הבית שלנו": אפליקציה משפחתית למשימות בית, עם שף ומורה לאנגלית מבוססי AI.'],
  ['.b-minis','h2','idle','כאן אתרים ואפליקציות נוספים שדובב בנה, כל אחד עם הכלים ששימשו אותו.'],
  ['.b-more','h2','idle','כאן הקורס להפקת סרטונים, עם שני שיעורים לצפייה, ועוד פרויקטים.'],
- ['#teaching','h2','wave','כאן דובב מפרט מה הוא יכול ללמד ומה הוא מביא לכיתה.'],
+ ['#teaching','h2','wave','כאן יש שיעור לדוגמה שדובב צילם על Webhook, ומה הוא יכול ללמד.'],
  ['#experience','h2','idle','ניסיון תעסוקתי, השכלה וכל הכלים שדובב עובד איתם.'],
  ['#contact','h2','wave','רוצים לדבר עם דובב? כל הדרכים ליצור קשר נמצאות כאן.']]
  .map(([sel,h,pose,txt])=>{const sec=document.querySelector(sel);return sec&&{sec,anc:sec.querySelector(h)||sec,wrap:sec.querySelector('.wrap')||sec,pose,txt}}).filter(Boolean);
