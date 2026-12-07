@@ -377,6 +377,7 @@ body{background:#FBF7F0}
 .b-teach .lesson .lt{color:#F3EADC}
 @media (max-width:900px){.sample{grid-template-columns:1fr;padding:20px}}
 .b-brain{--bg:#DCEBE8;--acc:#1F7A7A;--tint:#EAF4F2}
+.b-jobs{--bg:#EFE4CB;--acc:#8A6416;--tint:#F7F0DE}
 </style>
 </head>
 <body>
@@ -452,7 +453,29 @@ body{background:#FBF7F0}
 </div>
 </div></section>
 
-<section class="band b-course"><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#DCEBE8" fill-opacity=".7" d="M0,0H1440V72C1260,100 1080,38 900,56C720,74 540,100 360,82C180,64 90,42 0,58Z"/><path fill="#DCEBE8" d="M0,0H1440V44C1230,82 1020,18 780,40C540,62 300,86 0,34Z"/></svg><span class="bnum" aria-hidden="true">03</span><div class="wrap">
+<section class="band b-jobs"><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#DCEBE8" fill-opacity=".7" d="M0,0H1440V72C1260,100 1080,38 900,56C720,74 540,100 360,82C180,64 90,42 0,58Z"/><path fill="#DCEBE8" d="M0,0H1440V44C1230,82 1020,18 780,40C540,62 300,86 0,34Z"/></svg><span class="bnum" aria-hidden="true">03</span><div class="wrap">
+<div class="feats">
+<article class="feat flip">
+      <div class="slidewrap"><a class="shot slides" title="לחיצה מגדילה"><img src="img/jobs-1.jpg" alt="המשרות של היום, עם ציון התאמה וסיכום של מה המעסיק מחפש" loading="lazy" class="on"><img src="img/jobs-2.jpg" alt="מכתב מקדים מוכן להעתקה, וכפתורי שמירה, הגשתי ולא רלוונטי" loading="lazy"><img src="img/jobs-3.jpg" alt="כרטיס משרה: דרישות חובה ולמה זה מתאים" loading="lazy"></a><div class="dots"><button aria-label="מסך 1" class="on"></button><button aria-label="מסך 2"></button><button aria-label="מסך 3"></button></div></div>
+      <div>
+        <span class="tag">סוכן AI ואוטומציה</span>
+        <h3>סוכן חיפוש עבודה – משרות חדשות כל בוקר, עם מכתב מקדים</h3>
+        <p>סוכן אוטומטי ב-n8n שסורק כל בוקר אתרי דרושים, קורא כל מודעה מתאימה בעזרת Claude, ושולח לי רק משרות שמתאימות לי באמת: יישום AI והדרכת AI. כל משרה מגיעה עם סיכום בעברית, ציון התאמה ומכתב מקדים מוכן להגשה.</p>
+        <ul>
+          <li>כל בוקר בשמונה, הסוכן אוסף משרות מכמה מקורות: Job Scouter, לינקדאין, דרושים, JobMaster ו-Secret Tel Aviv, וגם מהתראות משרות שמגיעות למייל, כמו ההתראות של <bdi>Indeed</bdi>, <bdi>AllJobs</bdi> ו-<bdi>Glassdoor</bdi>. את מיילי ההתראות הוא מעביר אוטומטית לתווית נפרדת.</li>
+          <li>סינון בשני שלבים: Claude עובר קודם על כרטיסי המשרות, ואחר כך פותח את המודעה המלאה של כל משרה שעברה ובודק את הדרישות האמיתיות. משרות שדורשות תואר, ניסיון ב-Priority או ERP, או שהן פיתוח תוכנה טכני, נפסלות עם סיבה.</li>
+          <li>לכל משרה שעוברת: מה המעסיק מחפש, דרישות חובה ויתרונות, אופן העבודה (מהמשרד, היברידי או מרחוק), ציון התאמה מ-0 עד 100 שמתחשב גם במיקום, ומשפט שמסביר למה היא מתאימה.</li>
+          <li>מכתב מקדים אישי לכל משרה, שנכתב רק מתוך העובדות שבקורות החיים שלי. הסוכן לא ממציא כישורים, כלים או ניסיון, ולא מזכיר דרישה שאין לי.</li>
+          <li>בלי כפילויות: הסוכן זוכר משרות שכבר נבדקו במשך 90 יום, מתעלם ממודעות ישנות מ-10 ימים, ומציג רק משרות עם ציון 55 ומעלה.</li>
+          <li>דוח יומי בעברית במייל, ואפליקציה לטלפון (PWA) עם התראת Push כשיש משרות חדשות. באפליקציה: חלוקה ללשוניות (חדשות, יישום, הדרכה, שמורות), העתקה של המכתב המלא או של גרסה קצרה עד 200 תווים, כפתור "למשרה ולהגשה", סימון "שמירה", "הגשתי" או "לא רלוונטי", וקובץ קורות החיים שלי לפתיחה ולשיתוף מהיר.</li>
+        </ul>
+        <div class="toolbox"><div class="tb-h">הכלים במערכת (7)</div><ul><li><b class="ltr">n8n</b><span>תהליך העבודה היומי: איסוף, סינון, דוח והתראה</span></li><li><b class="ltr">Claude API</b><span>קורא את המודעות, מסנן, מסכם, נותן ציון וכותב מכתב מקדים</span></li><li><b class="ltr">Gmail</b><span>קריאת התראות משרות ושליחת הדוח היומי</span></li><li><b class="ltr">Supabase</b><span>שמירת המשרות, הסטטוסים וקובץ קורות החיים</span></li><li><b class="ltr">Vercel Functions</b><span>שליחת התראות Push לטלפון</span></li><li><b class="ltr">PWA</b><span>אפליקציה שמותקנת בטלפון</span></li><li><b class="ltr">Claude Code</b><span>בניית המערכת</span></li></ul></div>
+      </div>
+    </article>
+</div>
+</div></section>
+
+<section class="band b-course"><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#EFE4CB" fill-opacity=".7" d="M0,0H1440V72C1260,100 1080,38 900,56C720,74 540,100 360,82C180,64 90,42 0,58Z"/><path fill="#EFE4CB" d="M0,0H1440V44C1230,82 1020,18 780,40C540,62 300,86 0,34Z"/></svg><span class="bnum" aria-hidden="true">04</span><div class="wrap">
 <div class="feats">
 <article class="feat flip">
       <div class="slidewrap"><a class="shot slides" title="לחיצה מגדילה"><img src="img/course-1.jpg" alt="דף הבית של אתר הלמידה" loading="lazy" class="on"><img src="img/course-2.jpg" alt="פרק 1: הבנת העסק" loading="lazy"><img src="img/course-3.jpg" alt="פרק 2: הכלים הטכניים" loading="lazy"><img src="img/course-4.jpg" alt="מפת הלימוד: שבעת הפרקים" loading="lazy"><img src="img/course-5.jpg" alt="פרק 3: אבטחה ורגולציה" loading="lazy"><img src="img/course-6.jpg" alt="מורה ה-AI" loading="lazy"></a><div class="dots"><button aria-label="מסך 1" class="on"></button><button aria-label="מסך 2"></button><button aria-label="מסך 3"></button><button aria-label="מסך 4"></button><button aria-label="מסך 5"></button><button aria-label="מסך 6"></button></div></div>
@@ -473,7 +496,7 @@ body{background:#FBF7F0}
 </div>
 </div></section>
 
-<section class="band b-biz"><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#F7F0E4" fill-opacity=".7" d="M0,0H1440V72C1260,100 1080,38 900,56C720,74 540,100 360,82C180,64 90,42 0,58Z"/><path fill="#F7F0E4" d="M0,0H1440V44C1230,82 1020,18 780,40C540,62 300,86 0,34Z"/></svg><span class="bnum" aria-hidden="true">04</span><div class="wrap">
+<section class="band b-biz"><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#F7F0E4" fill-opacity=".7" d="M0,0H1440V72C1260,100 1080,38 900,56C720,74 540,100 360,82C180,64 90,42 0,58Z"/><path fill="#F7F0E4" d="M0,0H1440V44C1230,82 1020,18 780,40C540,62 300,86 0,34Z"/></svg><span class="bnum" aria-hidden="true">05</span><div class="wrap">
 <div class="feats">
 <article class="feat">
       <div class="slidewrap"><a class="shot slides" title="לחיצה מגדילה"><img src="img/biz-1.jpg" alt="דשבורד" loading="lazy" class="on"><img src="img/biz-2.jpg" alt="יומן עבודות" loading="lazy"><img src="img/biz-3.jpg" alt="תפריט המערכת" loading="lazy"><img src="img/biz-4.jpg" alt="מחולל הפוסטים" loading="lazy"><img src="img/biz-5.jpg" alt="דוחות וביצועים" loading="lazy"></a><div class="dots"><button aria-label="מסך 1" class="on"></button><button aria-label="מסך 2"></button><button aria-label="מסך 3"></button><button aria-label="מסך 4"></button><button aria-label="מסך 5"></button></div></div>
@@ -497,7 +520,7 @@ body{background:#FBF7F0}
 </div>
 </div></section>
 
-<section class="band b-home"><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#E6E8D5" fill-opacity=".7" d="M0,0H1440V72C1260,100 1080,38 900,56C720,74 540,100 360,82C180,64 90,42 0,58Z"/><path fill="#E6E8D5" d="M0,0H1440V44C1230,82 1020,18 780,40C540,62 300,86 0,34Z"/></svg><span class="bnum" aria-hidden="true">05</span><div class="wrap">
+<section class="band b-home"><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#E6E8D5" fill-opacity=".7" d="M0,0H1440V72C1260,100 1080,38 900,56C720,74 540,100 360,82C180,64 90,42 0,58Z"/><path fill="#E6E8D5" d="M0,0H1440V44C1230,82 1020,18 780,40C540,62 300,86 0,34Z"/></svg><span class="bnum" aria-hidden="true">06</span><div class="wrap">
 <div class="feats">
 <article class="feat flip">
       <div class="shot vid"><video src="img/home-pilot.mp4" poster="img/home-pilot-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="סרטון מתוך אפליקציית הבית שלנו"></video></div>
@@ -690,6 +713,7 @@ const S=[
  ['.hero','h1','wave','היי, אני ביפ! אני אלווה אתכם בגלילה ואסביר מה יש בכל פרק.'],
  ['.b-presence','h3','agents','כאן "בדיקת נוכחות": 6 סוכני AI שבודקים יחד את הנוכחות הדיגיטלית של עסק ומפיקים דוח.'],
  ['.b-brain','h3','course','זה "מוח שני": מערכת RAG ששומרת חומרי לימוד ועונה על שאלות רק מתוכם, עם מקור לכל תשובה.'],
+ ['.b-jobs','h3','agents','זה סוכן חיפוש העבודה: כל בוקר הוא מוצא משרות מתאימות, מסכם אותן וכותב מכתב מקדים.'],
  ['.b-course','h3','course','זה "המדריך המעשי": אתר לימוד שדובב כתב על הצד העסקי של עבודת מיישם AI.'],
  ['.b-biz','h3','business','מערכת לניהול העסק: לקוחות, חשבוניות, חתימה דיגיטלית ומחולל פוסטים.'],
  ['.b-home','h3','idle','"הבית שלנו": אפליקציה משפחתית למשימות בית, עם שף ומורה לאנגלית מבוססי AI.'],
