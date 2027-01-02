@@ -841,8 +841,14 @@ h.addEventListener('mousemove',e=>{const r=h.getBoundingClientRect();const x=(e.
 h.addEventListener('mouseleave',()=>{h.style.setProperty('--mx','0px');h.style.setProperty('--my','0px')})})();
 
 (()=>{const m=document.getElementById('vmodal');if(!m)return;const v=m.querySelector('video'),t=m.querySelector('.vm-title'),y=m.querySelector('iframe');let last;
+// YouTube captions start switched off; after the first seconds the viewer can still turn them on
+let ccT=0;const say=o=>y.contentWindow&&y.contentWindow.postMessage(JSON.stringify(o),'*'),cmd=(func,args)=>say({event:'command',func,args});
+const ccOff=()=>{cmd('setOption',['captions','track',{}]);cmd('unloadModule',['captions'])};
+y.addEventListener('load',()=>{if(!y.getAttribute('src'))return;ccT=0;say({event:'listening',id:1,channel:'widget'});cmd('addEventListener',['onApiChange']);cmd('addEventListener',['onStateChange'])});
+addEventListener('message',e=>{if(e.source!==y.contentWindow||!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin))return;let d;try{d=JSON.parse(e.data)}catch(_){return}
+if(d.event==='onStateChange'&&d.info===1&&!ccT){ccT=Date.now();[0,300,900,1800,3000].forEach(n=>setTimeout(ccOff,n))}else if(d.event==='onApiChange'&&(!ccT||Date.now()-ccT<3000))ccOff()});
 function close(){y.removeAttribute('src');y.hidden=true;v.pause();v.removeAttribute('src');v.load();m.hidden=true;document.body.style.overflow='';if(last)last.focus()}
-document.querySelectorAll('.lesson').forEach(b=>b.addEventListener('click',()=>{last=b;t.textContent=b.dataset.title;const yt=b.dataset.yt;v.hidden=!!yt;y.hidden=!yt;if(yt){y.src='https://www.youtube-nocookie.com/embed/'+yt+'?autoplay=1&rel=0&playsinline=1&cc_load_policy=0'}else{v.src=b.dataset.video;v.play().catch(()=>{})}m.hidden=false;document.body.style.overflow='hidden';m.querySelector('.vm-x').focus()}));
+document.querySelectorAll('.lesson').forEach(b=>b.addEventListener('click',()=>{last=b;t.textContent=b.dataset.title;const yt=b.dataset.yt;v.hidden=!!yt;y.hidden=!yt;if(yt){y.src='https://www.youtube-nocookie.com/embed/'+yt+'?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)}else{v.src=b.dataset.video;v.play().catch(()=>{})}m.hidden=false;document.body.style.overflow='hidden';m.querySelector('.vm-x').focus()}));
 m.querySelector('.vm-x').addEventListener('click',close);m.addEventListener('click',e=>{if(e.target===m)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()})})();
 document.querySelectorAll('.slidewrap').forEach(w=>{
   const imgs=[...w.querySelectorAll('.slides img')],dots=[...w.querySelectorAll('.dots button')];let i=0,timer;
